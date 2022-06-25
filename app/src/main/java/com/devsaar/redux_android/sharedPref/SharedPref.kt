@@ -2,7 +2,6 @@ package com.devsaar.redux_android.sharedPref
 
 import android.content.Context
 import com.devsaar.redux_android.activities.MyApp.Companion.context
-import com.devsaar.redux_android.models.authresponse.AuthData
 import com.google.gson.Gson
 
 
@@ -41,18 +40,18 @@ private constructor() {
         return sharedPreferences.getBoolean(key, false)
     }
 //
-    fun saveLoginData(key: String?, user: AuthData) {
-        val gson = Gson()
-        val json = gson.toJson(user)
-        editor.putString(key, json)
-        editor.apply()
-    }
-
-    fun getLoginData(key: String?): AuthData {
-        val gson = Gson()
-        val json = sharedPreferences.getString(key, null)
-        return gson.fromJson(json, AuthData::class.java)
-    }
+//    fun saveLoginData(key: String?, user: AuthData) {
+//        val gson = Gson()
+//        val json = gson.toJson(user)
+//        editor.putString(key, json)
+//        editor.apply()
+//    }
+//
+//    fun getLoginData(key: String?): AuthData {
+//        val gson = Gson()
+//        val json = sharedPreferences.getString(key, null)
+//        return gson.fromJson(json, AuthData::class.java)
+//    }
 
 
     companion object {

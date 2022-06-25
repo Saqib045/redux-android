@@ -9,13 +9,60 @@
         android:id="@+id/homeFragment"
         android:name="com.devsaar.redux_android.fragments.HomeFragment"
         android:label="fragment_home"
-        tools:layout="@layout/fragment_home" />
+        tools:layout="@layout/fragment_home" >
+        <action
+            android:id="@+id/action_homeFragment_to_shoppingFragment"
+            app:destination="@id/shoppingFragment" />
+    </fragment>
     <fragment
         android:id="@+id/eventsFragment"
         android:name="com.devsaar.redux_android.fragments.EventsFragment"
-        android:label="EventsFragment" />
+        android:label="EventsFragment"
+        tools:layout="@layout/fragment_events"
+        >
+        <action
+            android:id="@+id/action_eventsFragment_to_eventFragment"
+            app:destination="@id/eventFragment" />
+    </fragment>
     <fragment
         android:id="@+id/blogsFragment"
         android:name="com.devsaar.redux_android.fragments.BlogsFragment"
-        android:label="BlogsFragment" />
+        android:label="BlogsFragment"
+        tools:layout="@layout/fragment_blogs"
+        >
+        <action
+            android:id="@+id/action_blogsFragment_to_blogFragment"
+            app:destination="@id/blogFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/eventFragment"
+        android:name="com.devsaar.redux_android.fragments.EventFragment"
+        tools:layout="@layout/fragment_event" >
+        <argument
+            android:name="eventDetail"
+            app:argType="com.devsaar.redux_android.models.geteventsresponse.GetEventsData" />
+    </fragment>
+    <fragment
+        android:id="@+id/shoppingFragment"
+        android:name="com.devsaar.redux_android.fragments.ShoppingFragment"
+        android:label="ShoppingFragment"
+        tools:layout="@layout/fragment_shopping"
+        >
+        <action
+            android:id="@+id/action_shoppingFragment_to_shopFragment"
+            app:destination="@id/shopFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/blogFragment"
+        android:name="com.devsaar.redux_android.fragments.BlogFragment"
+        android:label="BlogFragment"
+        tools:layout="@layout/fragment_blog"
+
+        />
+    <fragment
+        android:id="@+id/shopFragment"
+        android:name="com.devsaar.redux_android.fragments.ShopFragment"
+        android:label="ShopFragment"
+        tools:layout="@layout/fragment_event"
+        />
 </navigation>

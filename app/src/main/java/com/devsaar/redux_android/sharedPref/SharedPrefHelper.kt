@@ -1,6 +1,5 @@
 package com.devsaar.redux_android.sharedPref
 
-import com.devsaar.redux_android.models.authresponse.AuthData
 
 
 class SharedPrefHelper {
@@ -52,11 +51,11 @@ class SharedPrefHelper {
         get() = SharedPref.instance!!.getBoolValue(IS_APPLY_COUPON)
 
 
-    fun saveLoginUser(user: AuthData) {
-        SharedPref.instance!!.saveLoginData(LOGIN_DATA, user)
-    }
-    val getLoginUserData: AuthData
-        get() = SharedPref.instance!!.getLoginData(LOGIN_DATA)
+//    fun saveLoginUser(user: AuthData) {
+//        SharedPref.instance!!.saveLoginData(LOGIN_DATA, user)
+//    }
+//    val getLoginUserData: AuthData
+//        get() = SharedPref.instance!!.getLoginData(LOGIN_DATA)
 
     companion object {
         //add key here

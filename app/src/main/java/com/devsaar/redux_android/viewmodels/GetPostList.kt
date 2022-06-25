@@ -9,18 +9,18 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 
-class GetOffers : ViewModel() {
-//    private var getOffersLiveData = MutableLiveData<GetOffersResponse?>()
-//    val getOffersData: LiveData<GetOffersResponse?> get() = getOffersLiveData
+class GetPostList : ViewModel() {
+//    private var getPostsLiveData = MutableLiveData<GetOffersResponse?>()
+//    val getPostsData: LiveData<GetOffersResponse?> get() = getOffersLiveData
 //    init {
-//        getOffersLiveData.value=null
+//        getPostsLiveData.value=null
 //    }
 //
-//    fun getData(repository: Repository,categoryId:Int,user_id: Int) {
+//    fun getData(repository: Repository) {
 //        viewModelScope.launch(Dispatchers.IO) {
-//            val response = repository.getOffers(categoryId,user_id)
+//            val response = repository.getPostList()
 //            if (response.body() != null && response.isSuccessful) {
-//                getOffersLiveData.postValue(response.body())
+//                getPostsLiveData.postValue(response.body())
 //            }
 //        }
 //    }

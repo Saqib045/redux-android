@@ -2,30 +2,23 @@
 
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
+    android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
-    <com.google.android.material.card.MaterialCardView
+    <LinearLayout
         android:id="@+id/cv_family_meeting"
-        style="@style/Widget.MaterialComponents.CardView"
-        android:layout_width="match_parent"
+        android:layout_width="@dimen/_110sdp"
         android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/home_card"
         android:layout_marginHorizontal="@dimen/margin_normal"
-
         android:layout_marginVertical="@dimen/margin_normal"
-        app:cardCornerRadius="@dimen/_10sdp"
-        app:strokeColor="@color/purple_500">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
+       >
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/purple_500"
+                android:background="@drawable/top_side_rounded"
                 android:orientation="vertical">
 
                 <ImageView
@@ -54,5 +47,4 @@
                 android:textSize="@dimen/text_size_normal"
                 android:textStyle="bold" />
         </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
 </LinearLayout>

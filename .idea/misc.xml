@@ -3,16 +3,24 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/drawable-v24/card_shape.xml" value="0.15" />
+        <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/drawable-v24/top_bottom_rounded.xml" value="0.15" />
+        <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/drawable-v24/top_side_rounded.xml" value="0.15" />
         <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/drawable/home_card.xml" value="0.15" />
         <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/drawable/home_top_vector.xml" value="0.15" />
-        <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/activity_home_dashboard.xml" value="0.25" />
+        <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/drawable/top_vector.xml" value="0.15" />
+        <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/activity_home_dashboard.xml" value="0.5" />
         <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/activity_splash.xml" value="0.16" />
-        <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/fragment_blog.xml" value="0.20416666666666666" />
-        <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/fragment_blogs.xml" value="0.20416666666666666" />
-        <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/fragment_events.xml" value="0.20416666666666666" />
+        <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/fragment_blog.xml" value="0.25" />
+        <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/fragment_blogs.xml" value="0.25" />
+        <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/fragment_event.xml" value="0.33" />
+        <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/fragment_events.xml" value="0.25" />
         <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/fragment_home.xml" value="0.25" />
+        <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/fragment_shopping.xml" value="0.25" />
+        <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/iv_blogs.xml" value="0.33" />
         <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/iv_category.xml" value="0.22" />
-        <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/iv_events.xml" value="0.20416666666666666" />
+        <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/iv_events.xml" value="0.25" />
+        <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/iv_shopping.xml" value="0.25" />
         <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/menu/home_bottom_nav_menu.xml" value="0.20416666666666666" />
       </map>
     </option>

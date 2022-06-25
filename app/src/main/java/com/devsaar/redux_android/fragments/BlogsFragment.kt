@@ -37,7 +37,11 @@ class BlogsFragment : BaseFragmentWithoutVM<FragmentBlogsBinding>() {
     override fun init() {
         navController = findNavController()
         binding.apply {
-
+            lLayout.setOnClickListener {
+                val action =
+                    BlogsFragmentDirections.actionBlogsFragmentToBlogFragment()
+                navController.navigate(action)
+            }
         }
 
     }

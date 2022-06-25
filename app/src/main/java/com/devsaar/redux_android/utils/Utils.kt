@@ -43,6 +43,7 @@ import java.util.*
 import android.location.LocationManager
 import coil.load
 import com.devsaar.redux_android.activities.MyApp.Companion.context
+import com.google.android.gms.maps.model.LatLng
 import java.util.regex.Matcher
 import java.util.regex.Pattern
 
@@ -132,14 +133,22 @@ object Utils {
     }
 
 
-//    fun getAddressfromLocation(latLng: LatLng): Address? {
-//        val coder = Geocoder(context)
-//        val address = coder.getFromLocation(latLng.latitude, latLng.longitude,1)
-//        if (!address.isEmpty()) {
-//            return address[0]
-//        }
-//        return null
-//    }
+    fun getAddressfromLocation(latLng: LatLng): Address? {
+        val coder = Geocoder(context)
+        val address = coder.getFromLocation(latLng.latitude, latLng.longitude,1)
+        if (!address.isEmpty()) {
+            return address[0]
+        }
+        return null
+    }
+
+    //open location on map
+    fun openLocationOnMap(latitude:Double,longitude:Double,title:String,context: Context) {
+        val geoUri =
+            "http://maps.google.com/maps?q=loc:" + latitude + "," + longitude + " (" + title + ")"
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(geoUri))
+        context.startActivity(intent)
+    }
 
     @SuppressLint("SimpleDateFormat")
     fun changeDateFormat(date: String?): String? {
@@ -149,10 +158,29 @@ object Utils {
         val newDate: Date?
         return try {
             newDate = spf.parse(date)
-            spf = SimpleDateFormat("dd MMM yyyy")
+            spf = SimpleDateFormat("dd MMM")
             if (DEBUG && newDate == null) {
                 error("Assertion failed")
             }
+            date = spf.format(newDate)
+            date
+        } catch (e: ParseException) {
+            e.printStackTrace()
+            ""
+        }
+    }
+    //Formatting Date to 'EEE MMM dd yyyy (HH:mm:ss)'
+    //Input  : 2022-07-04 21:00:00
+    //Output : 9:59 AM
+    @SuppressLint("SimpleDateFormat")
+    fun changeDateFormatToTime(date: String?): String? {
+        var date = date
+        @SuppressLint("SimpleDateFormat") var spf = SimpleDateFormat("hh:mm a")
+        val newDate: Date?
+        return try {
+            newDate = spf.parse(date)
+            spf = SimpleDateFormat("hh:mm a")
+
             date = spf.format(newDate)
             date
         } catch (e: ParseException) {
@@ -282,13 +310,13 @@ object Utils {
     }
 
 
-//    fun navigateToDirection(ct: Context, currentLatLng: LatLng, destinationLatLng: LatLng) {
-//        val intent = Intent(
-//            Intent.ACTION_VIEW,
-//            Uri.parse("http://maps.google.com/maps?saddr=" + currentLatLng.latitude + "," + currentLatLng.longitude + "&daddr=" + destinationLatLng.latitude + "," + destinationLatLng.longitude)
-//        )
-//        ct.startActivity(intent)
-//    }
+    fun navigateToDirection(ct: Context, currentLatLng: LatLng, destinationLatLng: LatLng) {
+        val intent = Intent(
+            Intent.ACTION_VIEW,
+            Uri.parse("http://maps.google.com/maps?saddr=" + currentLatLng.latitude + "," + currentLatLng.longitude + "&daddr=" + destinationLatLng.latitude + "," + destinationLatLng.longitude)
+        )
+        ct.startActivity(intent)
+    }
 
     //Formatting TimeStamp to 'EEE MMM dd yyyy (HH:mm:ss)'
     //Input  : 2018-05-23 9:59:01

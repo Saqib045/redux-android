@@ -3,6 +3,7 @@ package com.devsaar.redux_android.activities
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.View
 import com.devsaar.redux_android.base.BaseActivityWithoutVM
 import com.devsaar.redux_android.databinding.ActivitySplashBinding
 

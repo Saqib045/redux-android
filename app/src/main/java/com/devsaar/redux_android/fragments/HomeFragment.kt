@@ -49,6 +49,11 @@ class HomeFragment : BaseFragmentWithoutVM<FragmentHomeBinding>() {
 
     override fun setListener() {
         binding.apply {
+            lLayout.setOnClickListener {
+                val action =
+                    HomeFragmentDirections.actionHomeFragmentToShoppingFragment()
+                navController.navigate(action)
+            }
 //            ivExit.setOnClickListener {
 //                logOut()
 //            }
@@ -108,7 +113,6 @@ class HomeFragment : BaseFragmentWithoutVM<FragmentHomeBinding>() {
 //        }
 //
 //    }
-
 
 
 }
