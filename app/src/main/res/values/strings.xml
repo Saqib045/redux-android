@@ -5,7 +5,8 @@
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="hello">Hello,</string>
     <string name="daisy_tinsley">Daisy Tinsley!</string>
-    <string name="welcome_to_discover">WELCOME TO \n DISCOVER CENTRAL TEXAS</string>
+    <string name="welcome_to">WELCOME TO</string>
+    <string name="welcome_to_discover">DISCOVER CENTRAL TEXAS</string>
     <string name="image">image</string>
     <string name="date">AUGUST 13, 2021</string>
     <string name="outdoors">Outdoors</string>

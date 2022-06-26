@@ -40,14 +40,14 @@
             app:layout_constraintEnd_toEndOf="@id/cv"
             app:layout_constraintTop_toTopOf="@id/cv"
             android:paddingVertical="@dimen/_9sdp"
-            android:paddingHorizontal="@dimen/_7sdp">
+            android:paddingHorizontal="@dimen/_10sdp">
 
             <TextView
                 android:id="@+id/tv_month"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppins"
-                android:text="14 DEC"
+                android:text="01 DEC"
                 android:textAlignment="center"
                 android:textColor="@color/white"
                 android:textSize="@dimen/text_size_small" />

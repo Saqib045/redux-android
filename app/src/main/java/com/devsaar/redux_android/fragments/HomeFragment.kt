@@ -6,23 +6,30 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import com.devsaar.redux_android.R
+import com.devsaar.redux_android.adapters.CategoriesAdapter
 import com.devsaar.redux_android.base.BaseActivityWithoutVM
 import com.devsaar.redux_android.base.BaseFragment
 import com.devsaar.redux_android.base.BaseFragmentWithoutVM
 import com.devsaar.redux_android.databinding.FragmentHomeBinding
+import com.devsaar.redux_android.enumclasses.ResponseStatus
+import com.devsaar.redux_android.models.getlistingcategoriesresponse.GetListingCategoriesData
+import com.devsaar.redux_android.network.RetrofitClient
+import com.devsaar.redux_android.repository.Repository
+import com.devsaar.redux_android.viewmodels.GetListingCategories
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 
-class HomeFragment : BaseFragmentWithoutVM<FragmentHomeBinding>() {
+class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
     private lateinit var navController: NavController
-//    private var categoriesList = mutableListOf<GetCategoriesData>()
-//    private val categoriesAdapter by lazy {
-//        CategoriesAdapter(navController)
-//    }
+    private var categoriesList = mutableListOf<GetListingCategoriesData>()
+    private val categoriesAdapter by lazy {
+        CategoriesAdapter(navController)
+    }
 
     override fun getViewBinding(
         inflater: LayoutInflater,
@@ -39,80 +46,109 @@ class HomeFragment : BaseFragmentWithoutVM<FragmentHomeBinding>() {
     override fun init() {
         navController = findNavController()
         binding.apply {
-//            binding.tvName.setText("${SharedPrefHelper.instance?.getLoginUserData?.name}!")
-//            rvCategories.adapter = categoriesAdapter
-//            categoriesAdapter.addItems(categoriesList)
+            rvCategories.adapter = categoriesAdapter
+            categoriesAdapter.addItems(categoriesList)
         }
-//        callGetCategoriesApi()
+        callGetCategoriesApi()
     }
 
 
     override fun setListener() {
         binding.apply {
-            lLayout.setOnClickListener {
-                val action =
-                    HomeFragmentDirections.actionHomeFragmentToShoppingFragment()
-                navController.navigate(action)
+//            lLayout.setOnClickListener {
+//                val action =
+//                    HomeFragmentDirections.actionHomeFragmentToShoppingFragment()
+//                navController.navigate(action)
+//            }
+            btnSearch.setOnClickListener {
+                validateSearchData()
             }
-//            ivExit.setOnClickListener {
-//                logOut()
-//            }
-//            categoriesAdapter.listener = { view, item, position ->
-//                when (view.id) {
-//                    R.id.cv -> {
-//                        Log.d("transferdata", categoriesList[position].name.toString())
-//                        val action =
-//                            HomeFragmentDirections.actionHomeFragmentToProductsOffersLlistFragment(
-//                                categoriesList[position]
-//                            )
-//                        navController.navigate(action)
-//                    }
-//                }
-//            }
+
         }
     }
 
-//    override fun getViewModel(): Class<GetCategories> = GetCategories::class.java
-//    private fun callGetCategoriesApi() {
-//        setVisibility(binding.pb, binding.rvCategories)
-//        if (isNetworkConnected()) {
-//            val service = RetrofitClient.instance?.webServices
-//
-//            val repository = Repository(service!!)
-//
-//            viewModel = ViewModelProvider(
-//                this
-//            )[GetCategories::class.java]
-//            viewModel.getData(
-//                repository
-//            )
-//
-//            viewModel.getCategoriesData.observe(viewLifecycleOwner) {
-//                setVisibility(binding.rvCategories, binding.pb)
-//                categoriesList.clear()
-//                it?.apply {
-//                    when (status) {
-//                        ResponseStatus.Error.value -> {
-//                            showToast(message)
-//                        }
-//                        ResponseStatus.Success.value -> {
-//                            for (i in data) {
-//                                categoriesList.add(i)
-//                            }
-//                            categoriesAdapter.notifyDataSetChanged()
-//                        }
-//                    }
-//                }
-//
-//
-//            }
-//
-//        } else {
-//            showSnackBar(getString(R.string.no_internet))
-//            setVisibility(binding.rvCategories, binding.pb)
-//        }
-//
-//    }
+    override fun getViewModel(): Class<GetListingCategories> = GetListingCategories::class.java
+    private fun callGetCategoriesApi() {
+        setVisibility(binding.pb, binding.rvCategories)
+        if (isNetworkConnected()) {
+            val service = RetrofitClient.instance?.webServices
 
+            val repository = Repository(service!!)
+
+            viewModel = ViewModelProvider(
+                this
+            )[GetListingCategories::class.java]
+            viewModel.getData(
+                repository
+            )
+
+            viewModel.getListingCategoriesData.observe(viewLifecycleOwner) {
+                setVisibility(binding.rvCategories, binding.pb)
+                categoriesList.clear()
+                it?.apply {
+                    when (status) {
+                        ResponseStatus.Error.value -> {
+                            showToast(message)
+                        }
+                        ResponseStatus.Success.value -> {
+                            for (i in data) {
+                                if (i.name != "Belton") {
+                                    categoriesList.add(i)
+                                }
+                            }
+                            categoriesAdapter.notifyDataSetChanged()
+                        }
+                    }
+                }
+
+
+            }
+
+        } else {
+            showSnackBar(getString(R.string.no_internet))
+            setVisibility(binding.rvCategories, binding.pb)
+        }
+
+    }
+
+
+    private fun validateSearchData() {
+        binding.apply {
+
+            if (isEmpty(etWhat) && isEmpty(etWhere)) {
+                showSnackBar("Please select WHAT or WHERE")
+            }  else {
+                val action = HomeFragmentDirections.actionHomeFragmentToSearchListFragment(
+                    getText(etWhat), getText(etWhere)
+                )
+                navController.navigate(action)
+            }
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        val whatItems = listOf(
+            "Bartlett",
+            "Historical",
+            "Belton",
+            "Outdoors",
+            "Shopping",
+            "Dining",
+            "A&E",
+            "Buckholts",
+            "Cameron",
+            "Copperas Cove",
+            "Evant",
+            "Fort Hood"
+        )
+        val whatAdapter =
+            ArrayAdapter(requireContext(), R.layout.iv_drop_down_list, R.id.tv, whatItems)
+        binding.etWhat.setAdapter(whatAdapter)
+        val whereItems = listOf("City", "Temple,Tx", "Evant,Tx", "TX", "Bartlett,Tx", "Kempner,Tx")
+        val whereAdapter =
+            ArrayAdapter(requireContext(), R.layout.iv_drop_down_list, R.id.tv, whereItems)
+        binding.etWhere.setAdapter(whereAdapter)
+    }
 
 }

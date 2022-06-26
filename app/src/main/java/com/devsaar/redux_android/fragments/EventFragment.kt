@@ -63,19 +63,11 @@ class EventFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
             }
 
             tvDate.setText(
-                "${Utils.changeDateFormat(startDateUTC)} to ${
-                    Utils.changeDateFormat(
-                        endDateUTC
-                    )
-                }"
+                "${Utils.changeDateFormat(startDateUTC)} to ${Utils.changeDateFormat(endDateUTC)}"
             )
-//            tvTime.setText(
-//                "${Utils.changeDateFormatToTime(startDateUTC)} to ${
-//                    Utils.changeDateFormatToTime(
-//                        endDateUTC
-//                    )
-//                }"
-//            )
+            tvTime.setText(
+                "${Utils.changeDateFormatToTime(startDateUTC)} to ${Utils.changeDateFormatToTime(endDateUTC)}"
+            )
         }
 
 

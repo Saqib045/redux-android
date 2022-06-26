@@ -3,44 +3,34 @@ package com.devsaar.redux_android.interfaces
 
 import com.devsaar.redux_android.models.apireponse.ApiResponse
 import com.devsaar.redux_android.models.geteventsresponse.GetEventsResponse
+import com.devsaar.redux_android.models.getlistingcategoriesresponse.GetListingCategoriesResponse
+import com.devsaar.redux_android.models.getpostresponse.GetPostResponse
+import com.devsaar.redux_android.models.getsearchlistresponse.GetSearchListResponse
+import com.devsaar.redux_android.models.getsubcategoriesresponse.GetSubCategoriesResponse
 import retrofit2.Response
 import retrofit2.http.*
 
 interface APIService {
 
-
-
-
+    @FormUrlEncoded
+    @POST("getSearchList")
+    suspend fun getSearchList(
+        @Field("what") what: String?,
+        @Field("where") where: String?
+    ): Response<GetSearchListResponse>
 
     @FormUrlEncoded
-    @POST("changePassword")
-    suspend fun changePassword(
-        @Field("email") email: String,
-        @Field("new_password") newPassword: String
-    ): Response<ApiResponse>
-//
-//
-//    @FormUrlEncoded
-//    @POST("updateProfile")
-//    suspend fun updateProfile(
-//        @Field("user_id") user_id: Int,
-//        @Field("name") name: String,
-//        @Field("profile_pic") profile_pic: String,
-//        @Field("gender") gender: String,
-//        @Field("dob") dob: String,
-//        @Field("phone_number") phone_number: String,
-//        @Field("email") email: String,
-//    ): Response<AuthResponse>
-//
-//
-//    @FormUrlEncoded
-//    @POST("getOffers")
-//    suspend fun getOffers(
-//        @Field("category_id") category_id: Int,
-//        @Field("user_id") user_id: Int
-//    ): Response<GetOffersResponse>
-//
-//
+    @POST("getSubCategories")
+    suspend fun getSubCategories(
+        @Field("cat_id") categoryId: Int,
+    ): Response<GetSubCategoriesResponse>
+
+
+    @POST("getListingCategories")
+    suspend fun getListingCategories(
+
+    ): Response<GetListingCategoriesResponse>
+
     @POST("getEvents")
     suspend fun getEvents(
 
@@ -49,7 +39,7 @@ interface APIService {
     @POST("getPostList")
     suspend fun getPostList(
 
-    ): Response<GetEventsResponse>
+    ): Response<GetPostResponse>
 
     @FormUrlEncoded
     @POST("addUserOffer")

@@ -10,17 +10,31 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import com.devsaar.redux_android.R
+import com.devsaar.redux_android.adapters.EventsAdapter
+import com.devsaar.redux_android.adapters.PostsAdapter
 import com.devsaar.redux_android.base.BaseActivityWithoutVM
 import com.devsaar.redux_android.base.BaseFragment
 import com.devsaar.redux_android.base.BaseFragmentWithoutVM
 import com.devsaar.redux_android.databinding.FragmentBlogsBinding
 import com.devsaar.redux_android.databinding.FragmentHomeBinding
+import com.devsaar.redux_android.enumclasses.ResponseStatus
+import com.devsaar.redux_android.models.geteventsresponse.GetEventsData
+import com.devsaar.redux_android.models.getpostresponse.GetPostData
+import com.devsaar.redux_android.network.RetrofitClient
+import com.devsaar.redux_android.repository.Repository
+import com.devsaar.redux_android.viewmodels.GetEvents
+import com.devsaar.redux_android.viewmodels.GetPostList
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 
-class BlogsFragment : BaseFragmentWithoutVM<FragmentBlogsBinding>() {
+class BlogsFragment : BaseFragment<FragmentBlogsBinding,GetPostList>() {
     private lateinit var navController: NavController
+    private var postsList = mutableListOf<GetPostData>()
+    private val postsAdapter by lazy {
+        PostsAdapter(navController)
+    }
 
+    override fun getViewModel(): Class<GetPostList> = GetPostList::class.java
 
     override fun getViewBinding(
         inflater: LayoutInflater,
@@ -37,38 +51,61 @@ class BlogsFragment : BaseFragmentWithoutVM<FragmentBlogsBinding>() {
     override fun init() {
         navController = findNavController()
         binding.apply {
-            lLayout.setOnClickListener {
-                val action =
-                    BlogsFragmentDirections.actionBlogsFragmentToBlogFragment()
-                navController.navigate(action)
-            }
+            rvBlogs.adapter = postsAdapter
+            postsAdapter.addItems(postsList)
         }
+        callGetPostsApi()
+
 
     }
 
 
     override fun setListener() {
         binding.apply {
-//            ivExit.setOnClickListener {
-//                logOut()
-//            }
-//            categoriesAdapter.listener = { view, item, position ->
-//                when (view.id) {
-//                    R.id.cv -> {
-//                        Log.d("transferdata", categoriesList[position].name.toString())
-//                        val action =
-//                            HomeFragmentDirections.actionHomeFragmentToProductsOffersLlistFragment(
-//                                categoriesList[position]
-//                            )
-//                        navController.navigate(action)
-//                    }
-//                }
-//            }
+            lLayout.setOnClickListener {
+
+            }
         }
     }
+    private fun callGetPostsApi() {
+        setVisibility(binding.pb, binding.rvBlogs)
+        if (isNetworkConnected()) {
+            val service = RetrofitClient.instance?.webServices
+
+            val repository = Repository(service!!)
+
+            viewModel = ViewModelProvider(
+                this
+            )[GetPostList::class.java]
+            viewModel.getData(
+                repository
+            )
+
+            viewModel.getPostsData.observe(viewLifecycleOwner) {
+                setVisibility(binding.rvBlogs, binding.pb)
+                postsList.clear()
+                it?.apply {
+                    when (status) {
+                        ResponseStatus.Error.value -> {
+                            showToast(message)
+                        }
+                        ResponseStatus.Success.value -> {
+                            for (i in data) {
+                                postsList.add(i)
+                            }
+                            postsAdapter.notifyDataSetChanged()
+                        }
+                    }
+                }
 
 
+            }
 
+        } else {
+            showSnackBar(getString(R.string.no_internet))
+            setVisibility(binding.rvBlogs, binding.pb)
+        }
 
+    }
 
 }

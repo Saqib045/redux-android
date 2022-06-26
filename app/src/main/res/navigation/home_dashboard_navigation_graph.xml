@@ -11,8 +11,11 @@
         android:label="fragment_home"
         tools:layout="@layout/fragment_home" >
         <action
-            android:id="@+id/action_homeFragment_to_shoppingFragment"
-            app:destination="@id/shoppingFragment" />
+            android:id="@+id/action_homeFragment_to_searchListFragment"
+            app:destination="@id/searchListFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_subCategoriesFragment"
+            app:destination="@id/subCategoriesFragment" />
     </fragment>
     <fragment
         android:id="@+id/eventsFragment"
@@ -43,26 +46,63 @@
             app:argType="com.devsaar.redux_android.models.geteventsresponse.GetEventsData" />
     </fragment>
     <fragment
-        android:id="@+id/shoppingFragment"
-        android:name="com.devsaar.redux_android.fragments.ShoppingFragment"
-        android:label="ShoppingFragment"
-        tools:layout="@layout/fragment_shopping"
-        >
-        <action
-            android:id="@+id/action_shoppingFragment_to_shopFragment"
-            app:destination="@id/shopFragment" />
-    </fragment>
-    <fragment
         android:id="@+id/blogFragment"
         android:name="com.devsaar.redux_android.fragments.BlogFragment"
         android:label="BlogFragment"
         tools:layout="@layout/fragment_blog"
 
-        />
+        >
+        <argument
+            android:name="blogDetail"
+            app:argType="com.devsaar.redux_android.models.getpostresponse.GetPostData" />
+    </fragment>
     <fragment
-        android:id="@+id/shopFragment"
-        android:name="com.devsaar.redux_android.fragments.ShopFragment"
-        android:label="ShopFragment"
-        tools:layout="@layout/fragment_event"
-        />
+        android:id="@+id/searchListFragment"
+        android:name="com.devsaar.redux_android.fragments.SearchListFragment"
+        android:label="SearchListFragment"
+        tools:layout="@layout/fragment_shopping"
+        >
+        <argument
+            android:name="whatValue"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue='""' />
+        <argument
+            android:name="whereValue"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue='""' />
+        <action
+            android:id="@+id/action_searchListFragment_to_searchFragment"
+            app:destination="@id/searchFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/subCategoriesFragment"
+        android:name="com.devsaar.redux_android.fragments.SubCategoriesFragment"
+        android:label="SubCategoriesFragment"
+        tools:layout="@layout/fragment_shopping"
+        >
+        <argument
+            android:name="categoryData"
+            app:argType="com.devsaar.redux_android.models.getlistingcategoriesresponse.GetListingCategoriesData" />
+        <action
+            android:id="@+id/action_subCategoriesFragment_to_subCategoryFragment"
+            app:destination="@id/subCategoryFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/subCategoryFragment"
+        android:name="com.devsaar.redux_android.fragments.SubCategoryFragment"
+        android:label="SubCategoryFragment" >
+        <argument
+            android:name="subCategoryData"
+            app:argType="com.devsaar.redux_android.models.getsubcategoriesresponse.GetSubCategoriesData" />
+    </fragment>
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="com.devsaar.redux_android.fragments.SearchFragment"
+        android:label="SearchFragment" >
+        <argument
+            android:name="serachData"
+            app:argType="com.devsaar.redux_android.models.getsearchlistresponse.GetSearchListData" />
+    </fragment>
 </navigation>

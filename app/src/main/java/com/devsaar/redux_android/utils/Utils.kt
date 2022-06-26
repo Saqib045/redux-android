@@ -41,6 +41,7 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.*
 import android.location.LocationManager
+
 import coil.load
 import com.devsaar.redux_android.activities.MyApp.Companion.context
 import com.google.android.gms.maps.model.LatLng
@@ -169,17 +170,37 @@ object Utils {
             ""
         }
     }
+    //Input  : 2022-07-04 21:00:00
+    //Output : Aug 8,2022
+    @SuppressLint("SimpleDateFormat")
+    fun newDateFormat(date: String?): String? {
+        var date = date
+        @SuppressLint("SimpleDateFormat") var spf = SimpleDateFormat(DATE_FORMAT)
+        val newDate: Date?
+        return try {
+            newDate = spf.parse(date)
+            spf = SimpleDateFormat("MMM dd, yyyy")
+            if (DEBUG && newDate == null) {
+                error("Assertion failed")
+            }
+            date = spf.format(newDate)
+            date
+        } catch (e: ParseException) {
+            e.printStackTrace()
+            ""
+        }
+    }
     //Formatting Date to 'EEE MMM dd yyyy (HH:mm:ss)'
     //Input  : 2022-07-04 21:00:00
     //Output : 9:59 AM
     @SuppressLint("SimpleDateFormat")
     fun changeDateFormatToTime(date: String?): String? {
         var date = date
-        @SuppressLint("SimpleDateFormat") var spf = SimpleDateFormat("hh:mm a")
+        @SuppressLint("SimpleDateFormat") var spf = SimpleDateFormat("yyyy-MM-dd HH:mm a",Locale("en_US"))
         val newDate: Date?
         return try {
             newDate = spf.parse(date)
-            spf = SimpleDateFormat("hh:mm a")
+            spf = SimpleDateFormat("HH:mm a")
 
             date = spf.format(newDate)
             date
@@ -716,7 +737,7 @@ object Utils {
                     // Handle the successful result.
                 },
                 onError = { error ->
-                    ivImage.load(R.drawable.ic_launcher_background)
+                    ivImage.load(R.drawable.loading)
 
                     // Handle the error drawable.
                 }
@@ -724,6 +745,34 @@ object Utils {
 
         }
     }
+
+//    fun setSvgImageViewWithCoil(
+//        imgUrl: String?,
+//        ivImage: ImageView?,
+//    ) {
+//        val imageLoader = ImageLoader.Builder(context)
+//            .components {
+//                add(SvgDecoder.Factory())
+//            }
+//            .build()
+//        ivImage!!.load(imgUrl,imageLoader) {
+//            target(
+//                onStart = { placeholder ->
+//                    // Handle the placeholder drawable.
+//                },
+//                onSuccess = { result ->
+//                    ivImage.load(result)
+//                    // Handle the successful result.
+//                },
+//                onError = { error ->
+//                    ivImage.load(R.drawable.ic_launcher_background)
+//
+//                    // Handle the error drawable.
+//                }
+//            )
+//
+//        }
+//    }
 
 
 }
