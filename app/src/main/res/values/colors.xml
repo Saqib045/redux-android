@@ -3,11 +3,12 @@
     <color name="purple_200">#212F63</color>
     <color name="purple_500">#212F63</color>
     <color name="purple_700">#212F63</color>
-    <color name="teal_200">#F2F4F7</color>
-    <color name="teal_700">#F2F4F7</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
     <color name="red">#EC0606</color>
-    <color name="gray">#E5E5E5</color>
+    <color name="gray">#F2F4F7</color>
     <color name="green">#00D238</color>
 </resources>

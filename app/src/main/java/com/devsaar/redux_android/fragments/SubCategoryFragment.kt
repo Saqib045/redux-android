@@ -26,6 +26,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
     private lateinit var navController: NavController
     val args: SubCategoryFragmentArgs by navArgs()
+    var location = ""
 
     override fun getViewBinding(
         inflater: LayoutInflater,
@@ -48,10 +49,14 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
 
             tvTitle.setText(args.subCategoryData.post_title)
             tvOpen.visibility = View.VISIBLE
+            if (args.subCategoryData.ping_status=="closed") {
+                tvOpen.setTextColor(requireContext().resources.getColor(R.color.red))
+            }
             tvOpen.setText(args.subCategoryData.ping_status)
             if (args.subCategoryData.address != null) {
                 if (args.subCategoryData.address!!.isNotEmpty()) {
                     tvLocation.visibility = View.VISIBLE
+                    location = args.subCategoryData.address!!
                     tvLocation.setText(args.subCategoryData.address)
                 }
             }
@@ -74,6 +79,16 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
         binding.apply {
             ivBack.setOnClickListener {
                 navController.navigateUp()
+            }
+            cLocation.setOnClickListener {
+                if (location != null) {
+                    Utils.openLocationOnMap(
+                        Utils.getLocationFromAddress(location)?.latitude!!,
+                        Utils.getLocationFromAddress(location)?.longitude!!,
+                        location,
+                        requireActivity()
+                    )
+                }
             }
         }
     }

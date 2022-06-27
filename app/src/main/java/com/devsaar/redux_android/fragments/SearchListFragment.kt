@@ -31,7 +31,7 @@ class SearchListFragment : BaseFragment<FragmentShoppingBinding,GetSearchList>()
     val args: SearchListFragmentArgs by navArgs()
     private var blogsList = mutableListOf<GetSearchListData>()
     private val searchListAdapter by lazy {
-        SearchListAdapter(navController)
+        SearchListAdapter(navController,requireContext())
     }
 
     override fun getViewBinding(

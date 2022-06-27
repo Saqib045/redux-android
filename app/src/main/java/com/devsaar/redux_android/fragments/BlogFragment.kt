@@ -72,21 +72,7 @@ class BlogFragment : BaseFragmentWithoutVM<FragmentBlogBinding>() {
             ivBack.setOnClickListener {
                 navController.navigateUp()
             }
-//            ivExit.setOnClickListener {
-//                logOut()
-//            }
-//            categoriesAdapter.listener = { view, item, position ->
-//                when (view.id) {
-//                    R.id.cv -> {
-//                        Log.d("transferdata", categoriesList[position].name.toString())
-//                        val action =
-//                            HomeFragmentDirections.actionHomeFragmentToProductsOffersLlistFragment(
-//                                categoriesList[position]
-//                            )
-//                        navController.navigate(action)
-//                    }
-//                }
-//            }
+
         }
     }
 

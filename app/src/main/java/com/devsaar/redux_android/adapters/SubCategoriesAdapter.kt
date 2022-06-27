@@ -1,5 +1,6 @@
 package com.devsaar.redux_android.adapters
 
+import android.content.Context
 import android.view.View
 import androidx.navigation.NavController
 import com.devsaar.redux_android.R
@@ -15,7 +16,7 @@ import com.devsaar.redux_android.models.getlistingcategoriesresponse.GetListingC
 import com.devsaar.redux_android.models.getsubcategoriesresponse.GetSubCategoriesData
 import com.devsaar.redux_android.utils.Utils
 
-class SubCategoriesAdapter (val navController: NavController) :
+class SubCategoriesAdapter (val navController: NavController,val context: Context) :
     BaseRecyclerViewAdapter<GetSubCategoriesData, IvShoppingBinding>() {
     override fun getLayout() = R.layout.iv_shopping
 
@@ -25,6 +26,9 @@ class SubCategoriesAdapter (val navController: NavController) :
     ) {
         holder.binding.apply {
             tvTitle.setText(items[position].post_title)
+            if (items[position].ping_status=="closed") {
+                tvOpen.setTextColor(context.resources.getColor(R.color.red))
+            }
             tvOpen.setText(items[position].ping_status)
             if (items[position].address!=null) {
                 if (items[position].address!!.isNotEmpty()) {
@@ -39,7 +43,7 @@ class SubCategoriesAdapter (val navController: NavController) :
                     Utils.setImageViewWithCoil(i.thumbnail_image, iv)
                 }
             }
-            cv.setOnClickListener {
+            mainCv.setOnClickListener {
                 val action =
                     SubCategoriesFragmentDirections.actionSubCategoriesFragmentToSubCategoryFragment(
                         items[position]

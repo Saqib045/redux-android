@@ -32,7 +32,7 @@ class SubCategoriesFragment : BaseFragment<FragmentShoppingBinding,GetSubCategor
     val args: SubCategoriesFragmentArgs by navArgs()
     private var categoriesList = mutableListOf<GetSubCategoriesData>()
     private val categoriesAdapter by lazy {
-        SubCategoriesAdapter(navController)
+        SubCategoriesAdapter(navController,requireContext())
     }
 
     override fun getViewBinding(

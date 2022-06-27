@@ -40,7 +40,7 @@ class EventsAdapter(val navController: NavController) :
 
                 }
             }
-            cv.setOnClickListener {
+            mainCv.setOnClickListener {
                 val action =
                     EventsFragmentDirections.actionEventsFragmentToEventFragment(
                         items[position]

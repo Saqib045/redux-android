@@ -13,6 +13,7 @@
         android:layout_height="wrap_content"
         android:background="@drawable/top_bottom_rounded"
         app:itemIconTint="@color/purple_500"
+        app:labelVisibilityMode="selected"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"

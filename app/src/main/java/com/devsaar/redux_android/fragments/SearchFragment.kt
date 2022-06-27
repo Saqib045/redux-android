@@ -26,6 +26,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
     private lateinit var navController: NavController
     val args: SearchFragmentArgs by navArgs()
+    var location = ""
 
 
     override fun getViewBinding(
@@ -53,6 +54,7 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
             if (args.serachData.address != null) {
                 if (args.serachData.address!!.isNotEmpty()) {
                     tvLocation.visibility = View.VISIBLE
+                    location = args.serachData.address!!
                     tvLocation.setText(args.serachData.address)
                 }
             }
@@ -73,6 +75,16 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
         binding.apply {
             ivBack.setOnClickListener {
                 navController.navigateUp()
+            }
+            cLocation.setOnClickListener {
+                if (location != null) {
+                    Utils.openLocationOnMap(
+                        Utils.getLocationFromAddress(location)?.latitude!!,
+                        Utils.getLocationFromAddress(location)?.longitude!!,
+                        location,
+                        requireActivity()
+                    )
+                }
             }
         }
     }

@@ -41,8 +41,10 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.*
 import android.location.LocationManager
+import coil.ImageLoader
 
 import coil.load
+import coil.request.ImageRequest
 import com.devsaar.redux_android.activities.MyApp.Companion.context
 import com.google.android.gms.maps.model.LatLng
 import java.util.regex.Matcher
@@ -746,33 +748,25 @@ object Utils {
         }
     }
 
-//    fun setSvgImageViewWithCoil(
-//        imgUrl: String?,
-//        ivImage: ImageView?,
-//    ) {
+    fun setSvgImageViewWithCoil(
+        imgUrl: String?,
+        ivImage: ImageView?,
+    ) {
 //        val imageLoader = ImageLoader.Builder(context)
 //            .components {
 //                add(SvgDecoder.Factory())
 //            }
 //            .build()
-//        ivImage!!.load(imgUrl,imageLoader) {
-//            target(
-//                onStart = { placeholder ->
-//                    // Handle the placeholder drawable.
-//                },
-//                onSuccess = { result ->
-//                    ivImage.load(result)
-//                    // Handle the successful result.
-//                },
-//                onError = { error ->
-//                    ivImage.load(R.drawable.ic_launcher_background)
+//        val request = ImageRequest.Builder(context)
+//            .crossfade(true)
+//            .crossfade(500)
+//            .data(imgUrl)
+//            .target( context)
+//            .build()
 //
-//                    // Handle the error drawable.
-//                }
-//            )
-//
-//        }
-//    }
+//        imageLoader.enqueue(request)
+
+        }
 
 
 }
