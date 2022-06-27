@@ -198,11 +198,11 @@ object Utils {
     @SuppressLint("SimpleDateFormat")
     fun changeDateFormatToTime(date: String?): String? {
         var date = date
-        @SuppressLint("SimpleDateFormat") var spf = SimpleDateFormat("yyyy-MM-dd HH:mm a",Locale("en_US"))
+        @SuppressLint("SimpleDateFormat") var spf = SimpleDateFormat("yyyy-MM-dd HH:mm",Locale("en_US"))
         val newDate: Date?
         return try {
             newDate = spf.parse(date)
-            spf = SimpleDateFormat("HH:mm a")
+            spf = SimpleDateFormat("HH:mm")
 
             date = spf.format(newDate)
             date
