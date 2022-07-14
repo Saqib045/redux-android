@@ -18,20 +18,29 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
+        <ImageView
+            android:id="@+id/iv_logo"
+            android:layout_width="@dimen/_60sdp"
+            android:layout_height="@dimen/_60sdp"
+            android:src="@drawable/app_con"
+            android:layout_marginTop="@dimen/margin_normal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/welcome"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/_5sdp"
-            android:layout_marginTop="@dimen/margin_large"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:layout_marginTop="@dimen/margin_extra_large"
             android:fontFamily="@font/poppins"
             android:text="@string/welcome_to"
             android:textColor="@color/white"
-            android:textSize="@dimen/_22ssp"
+            android:textSize="@dimen/_14ssp"
             android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintStart_toEndOf="@id/iv_logo"
+            app:layout_constraintBottom_toTopOf="@id/welcome_two" />
+
         <TextView
             android:id="@+id/welcome_two"
             android:layout_width="wrap_content"
@@ -40,15 +49,17 @@
             android:fontFamily="@font/poppins"
             android:text="@string/welcome_to_discover"
             android:textColor="@color/white"
-            android:textSize="@dimen/_18ssp"
+            android:textSize="@dimen/_14ssp"
             android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/welcome" />
+            app:layout_constraintBottom_toBottomOf="@id/iv_logo"
+            app:layout_constraintStart_toEndOf="@id/iv_logo"
+            />
 
         <androidx.cardview.widget.CardView
             android:id="@+id/l_lyout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_large"
             app:cardCornerRadius="@dimen/margin_normal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -57,12 +68,12 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_45sdp"
+                android:paddingHorizontal="@dimen/padding_normal"
                 android:background="@drawable/home_card"
-                android:backgroundTint="#F4F6F9"
+                android:backgroundTint="@color/white"
                 android:orientation="horizontal">
 
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox.ExposedDropdownMenu"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
@@ -74,7 +85,7 @@
                         android:layout_height="match_parent"
                         android:backgroundTint="@color/white"
                         android:hint="What"
-                        android:inputType="none"
+                        android:inputType="text"
                         android:textSize="@dimen/_9ssp" />
 
                 </com.google.android.material.textfield.TextInputLayout>
@@ -85,10 +96,10 @@
                     android:background="@color/purple_500" />
 
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox.ExposedDropdownMenu"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
+                    android:paddingHorizontal="@dimen/padding_normal"
                     android:backgroundTint="@color/white">
 
                     <AutoCompleteTextView
@@ -97,7 +108,7 @@
                         android:layout_height="match_parent"
                         android:backgroundTint="@color/white"
                         android:hint="Where"
-                        android:inputType="none"
+                        android:inputType="text"
                         android:textSize="@dimen/_9ssp" />
 
                 </com.google.android.material.textfield.TextInputLayout>

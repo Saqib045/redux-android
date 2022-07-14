@@ -2,6 +2,8 @@ package  com.devsaar.redux_android.utils
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import okhttp3.*
+import com.pixplicity.sharp.Sharp
 import android.app.DatePickerDialog.OnDateSetListener
 import android.app.TimePickerDialog
 import android.content.Context
@@ -41,12 +43,14 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.*
 import android.location.LocationManager
+import coil.Coil
 import coil.ImageLoader
 
 import coil.load
 import coil.request.ImageRequest
 import com.devsaar.redux_android.activities.MyApp.Companion.context
 import com.google.android.gms.maps.model.LatLng
+import okhttp3.OkHttpClient
 import java.util.regex.Matcher
 import java.util.regex.Pattern
 
@@ -60,9 +64,11 @@ object Utils {
         val decodedString = Base64.decode(pureBase64Encoded, Base64.DEFAULT)
         return BitmapFactory.decodeByteArray(decodedString, 0, decodedString.size)
     }
+
     //Load youtube video id from url
     fun getYoutubeVideoId(videoUrl: String?): String? {
-        val expression="(?<=watch\\?v=|/videos/|embed\\/|youtu.be\\/|\\/v\\/|\\/e\\/|watch\\?v%3D|watch\\?feature=player_embedded&v=|%2Fvideos%2F|embed%\u200C\u200B2F|youtu.be%2F|%2Fv%2F)[^#\\&\\?\\n]*"
+        val expression =
+            "(?<=watch\\?v=|/videos/|embed\\/|youtu.be\\/|\\/v\\/|\\/e\\/|watch\\?v%3D|watch\\?feature=player_embedded&v=|%2Fvideos%2F|embed%\u200C\u200B2F|youtu.be%2F|%2Fv%2F)[^#\\&\\?\\n]*"
         if (videoUrl == null || videoUrl.trim { it <= ' ' }.length <= 0) {
             return null
         }
@@ -75,6 +81,7 @@ object Utils {
         }
         return null
     }
+
     // For Base64 Conversion from bitmap
     fun encodeImage(bm: Bitmap): String {
         var imageEncoded: String = ""
@@ -117,7 +124,6 @@ object Utils {
     }
 
 
-
     fun changeStatusBarColor(statusBarColor: Int, myActivityReference: Activity) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             val window = myActivityReference.window
@@ -138,7 +144,7 @@ object Utils {
 
     fun getAddressfromLocation(latLng: LatLng): Address? {
         val coder = Geocoder(context)
-        val address = coder.getFromLocation(latLng.latitude, latLng.longitude,1)
+        val address = coder.getFromLocation(latLng.latitude, latLng.longitude, 1)
         if (!address.isEmpty()) {
             return address[0]
         }
@@ -146,7 +152,7 @@ object Utils {
     }
 
     //open location on map
-    fun openLocationOnMap(latitude:Double,longitude:Double,title:String,context: Context) {
+    fun openLocationOnMap(latitude: Double, longitude: Double, title: String, context: Context) {
         val geoUri =
             "http://maps.google.com/maps?q=loc:" + latitude + "," + longitude + " (" + title + ")"
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(geoUri))
@@ -172,6 +178,7 @@ object Utils {
             ""
         }
     }
+
     //Input  : 2022-07-04 21:00:00
     //Output : Aug 8,2022
     @SuppressLint("SimpleDateFormat")
@@ -192,13 +199,15 @@ object Utils {
             ""
         }
     }
+
     //Formatting Date to 'EEE MMM dd yyyy (HH:mm:ss)'
     //Input  : 2022-07-04 21:00:00
     //Output : 9:59 AM
     @SuppressLint("SimpleDateFormat")
     fun changeDateFormatToTime(date: String?): String? {
         var date = date
-        @SuppressLint("SimpleDateFormat") var spf = SimpleDateFormat("yyyy-MM-dd HH:mm",Locale("en_US"))
+        @SuppressLint("SimpleDateFormat") var spf =
+            SimpleDateFormat("yyyy-MM-dd HH:mm", Locale("en_US"))
         val newDate: Date?
         return try {
             newDate = spf.parse(date)
@@ -263,7 +272,7 @@ object Utils {
         }
     }
 
-     fun formatTimeStamp(time: Long): String? {
+    fun formatTimeStamp(time: Long): String? {
         var time = time
         val SECOND_MILLIS = 1000
         val MINUTE_MILLIS = 60 * SECOND_MILLIS
@@ -285,7 +294,7 @@ object Utils {
                 "A minute ago"
             }
             diff < 50 * MINUTE_MILLIS -> {
-                (diff / MINUTE_MILLIS).toString() +" minutes ago"
+                (diff / MINUTE_MILLIS).toString() + " minutes ago"
             }
             diff < 90 * MINUTE_MILLIS -> {
                 "An hour ago"
@@ -297,7 +306,7 @@ object Utils {
                 "Yesterday"
             }
             else -> {
-                (diff / DAY_MILLIS).toString() +"  days ago"
+                (diff / DAY_MILLIS).toString() + "  days ago"
             }
         }
     }
@@ -748,25 +757,47 @@ object Utils {
         }
     }
 
-    fun setSvgImageViewWithCoil(
-        imgUrl: String?,
-        ivImage: ImageView?,
-    ) {
-//        val imageLoader = ImageLoader.Builder(context)
-//            .components {
-//                add(SvgDecoder.Factory())
-//            }
-//            .build()
-//        val request = ImageRequest.Builder(context)
-//            .crossfade(true)
-//            .crossfade(500)
-//            .data(imgUrl)
-//            .target( context)
-//            .build()
-//
-//        imageLoader.enqueue(request)
+    fun youtubeLinkFromString(text: String): String {
+        val regex =
+            "http(?:s?):\\/\\/(?:www\\.)?youtu(?:be\\.com\\/watch\\?v=|\\.be\\/)([\\w\\-\\_]*)(&(amp;)?\u200C\u200B[\\w\\?\u200C\u200B=]*)?".toRegex()
+        val a: Sequence<MatchResult> = regex.findAll(text, 0)
+        val url = a.map { it.groupValues[0] }.joinToString()
+        return url
+    }
 
+    private var httpClient: OkHttpClient? = null
+
+    fun setSvgImageViewWithCoil(url: String, ivImage: ImageView) {
+        // on below line we are checking
+        // if http client is null
+        if (httpClient == null) {
+            // if it is null on below line
+            // we are initializing our http client.
+            httpClient =
+                OkHttpClient.Builder().cache(Cache(context.cacheDir, 5 * 1024 * 1014) as Cache)
+                    .build() as OkHttpClient
         }
+        // on below line we are creating a variable for our request and initialing it.
+        var request: Request = Request.Builder().url(url).build()
+
+        // on below line we are making a call to the http request on below lnie.
+        httpClient!!.newCall(request).enqueue(object : Callback {
+            override fun onFailure(call: Call?, e: IOException?) {
+                // we are adding a default image if we gets any
+                // error while loading image from url.
+                ivImage.setImageResource(R.drawable.ae)
+            }
+
+            @Throws(IOException::class)
+            override fun onResponse(call: Call?, response: Response) {
+                // sharp is a library which will load stream which we generated
+                // from url in our target image view.
+                val stream: InputStream = response.body()!!.byteStream()
+                Sharp.loadInputStream(stream).into(ivImage)
+                stream.close()
+            }
+        })
+    }
 
 
 }

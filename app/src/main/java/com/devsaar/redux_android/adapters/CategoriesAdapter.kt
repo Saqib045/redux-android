@@ -12,7 +12,7 @@ import com.devsaar.redux_android.models.geteventsresponse.GetEventsData
 import com.devsaar.redux_android.models.getlistingcategoriesresponse.GetListingCategoriesData
 import com.devsaar.redux_android.utils.Utils
 
-class CategoriesAdapter (val navController: NavController) :
+class CategoriesAdapter(val navController: NavController) :
     BaseRecyclerViewAdapter<GetListingCategoriesData, IvCategoryBinding>() {
     override fun getLayout() = R.layout.iv_category
 
@@ -23,25 +23,10 @@ class CategoriesAdapter (val navController: NavController) :
         holder.binding.apply {
             tvTitle.setText(items[position].name)
             if (items[position].name != null) {
-//                Utils.setSvgImageViewWithCoil(items[position].meta_value, iv)
+                Utils.setSvgImageViewWithCoil(items[position].meta_value!!, iv)
             }
-            when(items[position].name) {
-                "Outdoors" -> {
-                   iv.setImageResource(R.drawable.outdoors)
-                }
-                "Shopping" -> {
-                    iv.setImageResource(R.drawable.shopping)
-                }
-                "Dining" -> {
-                    iv.setImageResource(R.drawable.dining)
-                }
-                "A&amp;E" -> {
-                    iv.setImageResource(R.drawable.ae)
-                    tvTitle.setText("A & E")
-                }
-                "Historical" -> {
-                    iv.setImageResource(R.drawable.historical)
-                }
+            if (items[position].name == "A&amp;E") {
+                tvTitle.setText("A & E")
             }
             cv.setOnClickListener {
                 val action =

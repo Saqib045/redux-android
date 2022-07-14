@@ -22,6 +22,8 @@ import com.devsaar.redux_android.databinding.FragmentBlogsBinding
 import com.devsaar.redux_android.databinding.FragmentHomeBinding
 import com.devsaar.redux_android.utils.Utils
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener
 
 
 class BlogFragment : BaseFragmentWithoutVM<FragmentBlogBinding>() {
@@ -54,6 +56,14 @@ class BlogFragment : BaseFragmentWithoutVM<FragmentBlogBinding>() {
             webView = binding.wb
 
             if (isNetworkConnected()) {
+                val videoUrl=Utils.youtubeLinkFromString(args.blogDetail.post_content!!)
+                lifecycle.addObserver(binding.vd)
+                binding.vd.addYouTubePlayerListener(object : AbstractYouTubePlayerListener() {
+                    override fun onReady(youTubePlayer: YouTubePlayer) {
+                        val videoId = Utils.getYoutubeVideoId(videoUrl)
+                        youTubePlayer.loadVideo(videoId!!, 0f)
+                    }
+                })
                webView.apply {
                     settings.javaScriptEnabled = true
                     webViewClient = WebViewClient()
