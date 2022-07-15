@@ -1,10 +1,9 @@
 package com.devsaar.redux_android.fragments
 
 import android.os.Bundle
-import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
+import android.view.View.OnFocusChangeListener
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import androidx.lifecycle.ViewModelProvider
@@ -12,16 +11,13 @@ import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import com.devsaar.redux_android.R
 import com.devsaar.redux_android.adapters.CategoriesAdapter
-import com.devsaar.redux_android.base.BaseActivityWithoutVM
 import com.devsaar.redux_android.base.BaseFragment
-import com.devsaar.redux_android.base.BaseFragmentWithoutVM
 import com.devsaar.redux_android.databinding.FragmentHomeBinding
 import com.devsaar.redux_android.enumclasses.ResponseStatus
 import com.devsaar.redux_android.models.getlistingcategoriesresponse.GetListingCategoriesData
 import com.devsaar.redux_android.network.RetrofitClient
 import com.devsaar.redux_android.repository.Repository
 import com.devsaar.redux_android.viewmodels.GetListingCategories
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 
 class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
@@ -63,6 +59,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
             btnSearch.setOnClickListener {
                 validateSearchData()
             }
+           handleSearchEdittext()
 
         }
     }
@@ -151,4 +148,20 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
         binding.etWhere.setAdapter(whereAdapter)
     }
 
+    private fun  handleSearchEdittext() {
+        binding.apply {
+            etWhat.setOnFocusChangeListener(OnFocusChangeListener { v, hasFocus ->
+                if (hasFocus)
+                    etWhat.setHint("")
+                else
+                    etWhat.setHint("Your hint")
+            })
+            etWhere.setOnFocusChangeListener(OnFocusChangeListener { v, hasFocus ->
+                if (hasFocus)
+                    etWhere.setHint("")
+                else
+                    etWhere.setHint("Your hint")
+            })
+        }
+    }
 }

@@ -64,10 +64,11 @@ class BlogFragment : BaseFragmentWithoutVM<FragmentBlogBinding>() {
                         youTubePlayer.loadVideo(videoId!!, 0f)
                     }
                 })
+                val content=args.blogDetail.post_content.toString().replace(videoUrl,"")
                webView.apply {
                     settings.javaScriptEnabled = true
                     webViewClient = WebViewClient()
-                    loadData(args.blogDetail.post_content!!, "text/html; charset=utf-8", "UTF-8")
+                    loadData(content, "text/html; charset=utf-8", "UTF-8")
                 }
             } else {
                 showSnackBar(getString(R.string.no_internet))
