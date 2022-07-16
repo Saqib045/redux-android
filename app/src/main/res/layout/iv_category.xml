@@ -33,7 +33,6 @@
                     android:layout_height="@dimen/_80sdp"
                     android:layout_gravity="center"
                     android:layout_marginVertical="@dimen/margin_large"
-                    android:src="@drawable/outdoors"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />

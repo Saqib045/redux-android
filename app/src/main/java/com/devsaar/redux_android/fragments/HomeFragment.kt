@@ -23,6 +23,7 @@ import com.devsaar.redux_android.viewmodels.GetListingCategories
 class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
     private lateinit var navController: NavController
     private var categoriesList = mutableListOf<GetListingCategoriesData>()
+    private var setData=false
     private val categoriesAdapter by lazy {
         CategoriesAdapter(navController)
     }
@@ -45,7 +46,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
             rvCategories.adapter = categoriesAdapter
             categoriesAdapter.addItems(categoriesList)
         }
-        callGetCategoriesApi()
+        if (setData==false) {
+            setData=true
+            callGetCategoriesApi()
+        }
     }
 
 

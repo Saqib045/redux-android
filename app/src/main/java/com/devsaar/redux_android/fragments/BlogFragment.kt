@@ -50,22 +50,24 @@ class BlogFragment : BaseFragmentWithoutVM<FragmentBlogBinding>() {
             Utils.setImageViewWithCoil(args.blogDetail.banner, ivBlog)
             tvTitle.setText(args.blogDetail.post_title)
             tvDate.setText(Utils.newDateFormat(args.blogDetail.post_date))
-//            if (args.blogDetail.post_content!!.isNotEmpty()) {
-//                tvAboutValue.setText(Html.fromHtml(args.blogDetail.post_content))
-//            }
             webView = binding.wb
 
             if (isNetworkConnected()) {
-                val videoUrl=Utils.youtubeLinkFromString(args.blogDetail.post_content!!)
+                val videoUrl = Utils.youtubeLinkFromString(args.blogDetail.post_content!!)
                 lifecycle.addObserver(binding.vd)
                 binding.vd.addYouTubePlayerListener(object : AbstractYouTubePlayerListener() {
                     override fun onReady(youTubePlayer: YouTubePlayer) {
-                        val videoId = Utils.getYoutubeVideoId(videoUrl)
-                        youTubePlayer.loadVideo(videoId!!, 0f)
+                        try {
+                            val videoId = Utils.getYoutubeVideoId(videoUrl)
+                            youTubePlayer.loadVideo(videoId!!, 5f)
+                        } catch (e: Exception) {
+                            Log.d("videoexception", e.toString())
+                        }
                     }
                 })
-                val content=args.blogDetail.post_content.toString().replace(videoUrl,"")
-               webView.apply {
+                val content = args.blogDetail.post_content.toString().replace(videoUrl, "")
+
+                webView.apply {
                     settings.javaScriptEnabled = true
                     webViewClient = WebViewClient()
                     loadData(content, "text/html; charset=utf-8", "UTF-8")

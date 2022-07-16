@@ -98,6 +98,16 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 />
+            <TextView
+                android:id="@+id/tv_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_small"
+                android:fontFamily="@font/poppins"
+                android:text="AUGUSt 13, 2021"
+                android:textColor="#1D2939"
+                android:textSize="@dimen/text_size_normal"
+                 />
             <WebView
                 android:id="@+id/wb"
                 android:layout_width="match_parent"

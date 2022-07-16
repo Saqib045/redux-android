@@ -200,18 +200,18 @@ object Utils {
         }
     }
 
-    //Formatting Date to 'EEE MMM dd yyyy (HH:mm:ss)'
+
     //Input  : 2022-07-04 21:00:00
     //Output : 9:59 AM
     @SuppressLint("SimpleDateFormat")
     fun changeDateFormatToTime(date: String?): String? {
         var date = date
         @SuppressLint("SimpleDateFormat") var spf =
-            SimpleDateFormat("yyyy-MM-dd HH:mm", Locale("en_US"))
+            SimpleDateFormat("yyyy-MM-dd hh:mm:ss", Locale("en_US"))
         val newDate: Date?
         return try {
             newDate = spf.parse(date)
-            spf = SimpleDateFormat("HH:mm")
+            spf = SimpleDateFormat("hh:mm a")
 
             date = spf.format(newDate)
             date
@@ -252,7 +252,8 @@ object Utils {
     }
 
     //    const val DATE_FORMAT = "E MMM d, yyyy"
-    const val DATE_FORMAT = "yyyy-MM-dd"
+//    2022-07-28 18:30:00
+    const val DATE_FORMAT = "yyyy-MM-dd HH:mm:ss"
 
     @SuppressLint("SimpleDateFormat")
     var dateFormat = SimpleDateFormat("E MMM d, yyyy")

@@ -43,7 +43,8 @@ class EventFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
         binding.apply {
             tvTitle.setText(args.eventDetail.post_title)
             if (args.eventDetail.post_content!!.isNotEmpty()) {
-                tvAboutValue.setText(Html.fromHtml(args.eventDetail.post_content))
+                //remove all html tags
+                tvAboutValue.setText(Html.fromHtml(args.eventDetail.post_content).toString())
             }
 
             for (i in args.eventDetail.post_metadata!!) {
@@ -62,7 +63,10 @@ class EventFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
                 }
             }
 
+//            2022-07-28 18:30:00
+            Utils.changeDateFormat("")
             tvDate.setText(
+
                 "${Utils.changeDateFormat(startDateUTC)} to ${Utils.changeDateFormat(endDateUTC)}"
             )
             tvTime.setText(
