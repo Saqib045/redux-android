@@ -149,6 +149,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
         val whereItems = listOf("City", "Temple,Tx", "Evant,Tx", "TX", "Bartlett,Tx", "Kempner,Tx")
         val whereAdapter =
             ArrayAdapter(requireContext(), R.layout.iv_drop_down_list, R.id.tv, whereItems)
+        binding.etWhat.threshold=1
+        binding.etWhere.threshold=1
         binding.etWhere.setAdapter(whereAdapter)
     }
 
