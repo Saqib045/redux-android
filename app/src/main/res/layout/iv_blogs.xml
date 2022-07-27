@@ -50,7 +50,7 @@
                 android:layout_height="@dimen/_130sdp"
                 android:layout_marginTop="@dimen/margin_small"
                 android:scaleType="fitXY"
-                android:src="@drawable/loading" />
+                android:src="@drawable/imagecomingsoon" />
 
 
         </LinearLayout>

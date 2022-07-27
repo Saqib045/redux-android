@@ -3,7 +3,7 @@ package com.devsaar.redux_android.models.geteventsresponse
 import android.os.Parcel
 import android.os.Parcelable
 
-data class PostMetadata(
+data class GetEventsPostMetadata(
     val event_detail: String?,
     val image: String?,
     val meta_id: Int,
@@ -34,12 +34,12 @@ data class PostMetadata(
         return 0
     }
 
-    companion object CREATOR : Parcelable.Creator<PostMetadata> {
-        override fun createFromParcel(parcel: Parcel): PostMetadata {
-            return PostMetadata(parcel)
+    companion object CREATOR : Parcelable.Creator<GetEventsPostMetadata> {
+        override fun createFromParcel(parcel: Parcel): GetEventsPostMetadata {
+            return GetEventsPostMetadata(parcel)
         }
 
-        override fun newArray(size: Int): Array<PostMetadata?> {
+        override fun newArray(size: Int): Array<GetEventsPostMetadata?> {
             return arrayOfNulls(size)
         }
     }

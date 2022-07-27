@@ -1,9 +1,9 @@
-package com.devsaar.redux_android.models.getsearchlistresponse
+package com.devsaar.redux_android.models.getsubcategoriesresponse
 
 import android.os.Parcel
 import android.os.Parcelable
 
-data class GetSearchListImage(
+data class SubCategoriesImage(
     val guid: String?
 ) : Parcelable {
     constructor(parcel: Parcel) : this(parcel.readString()) {
@@ -17,12 +17,12 @@ data class GetSearchListImage(
         return 0
     }
 
-    companion object CREATOR : Parcelable.Creator<GetSearchListImage> {
-        override fun createFromParcel(parcel: Parcel): GetSearchListImage {
-            return GetSearchListImage(parcel)
+    companion object CREATOR : Parcelable.Creator<SubCategoriesImage> {
+        override fun createFromParcel(parcel: Parcel): SubCategoriesImage {
+            return SubCategoriesImage(parcel)
         }
 
-        override fun newArray(size: Int): Array<GetSearchListImage?> {
+        override fun newArray(size: Int): Array<SubCategoriesImage?> {
             return arrayOfNulls(size)
         }
     }

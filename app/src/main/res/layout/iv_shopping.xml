@@ -29,7 +29,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_130sdp"
                 android:scaleType="fitXY"
-                android:src="@drawable/loading" />
+                android:src="@drawable/imagecomingsoon" />
         </androidx.cardview.widget.CardView>
 
         <LinearLayout

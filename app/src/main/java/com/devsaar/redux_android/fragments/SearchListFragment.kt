@@ -1,8 +1,6 @@
 package com.devsaar.redux_android.fragments
 
 import android.os.Bundle
-import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,24 +10,20 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.devsaar.redux_android.R
 import com.devsaar.redux_android.adapters.SearchListAdapter
-import com.devsaar.redux_android.base.BaseActivityWithoutVM
 import com.devsaar.redux_android.base.BaseFragment
-import com.devsaar.redux_android.base.BaseFragmentWithoutVM
-import com.devsaar.redux_android.databinding.FragmentHomeBinding
 import com.devsaar.redux_android.databinding.FragmentShoppingBinding
 import com.devsaar.redux_android.enumclasses.ResponseStatus
-import com.devsaar.redux_android.models.getsearchlistresponse.GetSearchListData
+import com.devsaar.redux_android.models.getsubcategoriesresponse.SubCategoriesData
 import com.devsaar.redux_android.network.RetrofitClient
 import com.devsaar.redux_android.repository.Repository
 import com.devsaar.redux_android.utils.Utils
 import com.devsaar.redux_android.viewmodels.GetSearchList
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 
 class SearchListFragment : BaseFragment<FragmentShoppingBinding,GetSearchList>() {
     private lateinit var navController: NavController
     val args: SearchListFragmentArgs by navArgs()
-    private var blogsList = mutableListOf<GetSearchListData>()
+    private var blogsList = mutableListOf<SubCategoriesData>()
     private val searchListAdapter by lazy {
         SearchListAdapter(navController,requireContext())
     }
@@ -92,7 +86,7 @@ class SearchListFragment : BaseFragment<FragmentShoppingBinding,GetSearchList>()
                             showToast(message)
                         }
                         ResponseStatus.Success.value -> {
-                            for (i in data) {
+                            for (i in data.data!!) {
                                 blogsList.add(i)
                             }
                             if (blogsList.isEmpty()) {

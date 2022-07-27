@@ -2,10 +2,9 @@ package com.devsaar.redux_android.models.getsubcategoriesresponse
 
 import android.os.Parcel
 import android.os.Parcelable
-import com.devsaar.redux_android.models.getsearchlistresponse.GetSearchListImage
 
 data class GetSubCategoriesPostMetadata(
-    val images: List<GetSearchListImage>?,
+    val images: List<SubCategoriesImage>?,
     val meta_id: Int,
     val meta_key: String?,
     val meta_value: String?,
@@ -13,7 +12,7 @@ data class GetSubCategoriesPostMetadata(
     val thumbnail_image: String?
 ) : Parcelable {
     constructor(parcel: Parcel) : this(
-        parcel.createTypedArrayList(GetSearchListImage),
+        parcel.createTypedArrayList(SubCategoriesImage),
         parcel.readInt(),
         parcel.readString(),
         parcel.readString(),

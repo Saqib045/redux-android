@@ -3,16 +3,16 @@ package com.devsaar.redux_android.models.getpostresponse
 import android.os.Parcel
 import android.os.Parcelable
 
-data class PostsMetadata(
+data class GetPostMetadata(
     val meta_id: Int,
     val meta_key: String?,
-    val meta_value: MetaValue?,
+    val meta_value: GetPostMetaValue?,
     val post_id: Int
 ) : Parcelable {
     constructor(parcel: Parcel) : this(
         parcel.readInt(),
         parcel.readString(),
-        parcel.readParcelable(MetaValue::class.java.classLoader),
+        parcel.readParcelable(GetPostMetaValue::class.java.classLoader),
         parcel.readInt()
     ) {
     }
@@ -28,12 +28,12 @@ data class PostsMetadata(
         return 0
     }
 
-    companion object CREATOR : Parcelable.Creator<PostsMetadata> {
-        override fun createFromParcel(parcel: Parcel): PostsMetadata {
-            return PostsMetadata(parcel)
+    companion object CREATOR : Parcelable.Creator<GetPostMetadata> {
+        override fun createFromParcel(parcel: Parcel): GetPostMetadata {
+            return GetPostMetadata(parcel)
         }
 
-        override fun newArray(size: Int): Array<PostsMetadata?> {
+        override fun newArray(size: Int): Array<GetPostMetadata?> {
             return arrayOfNulls(size)
         }
     }

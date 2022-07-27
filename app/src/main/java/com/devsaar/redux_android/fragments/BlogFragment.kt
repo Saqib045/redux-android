@@ -1,5 +1,6 @@
 package com.devsaar.redux_android.fragments
 
+import android.os.Build
 import android.os.Bundle
 import android.text.Html
 import android.util.Log
@@ -9,6 +10,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.core.text.HtmlCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
@@ -46,36 +48,8 @@ class BlogFragment : BaseFragmentWithoutVM<FragmentBlogBinding>() {
 
     override fun init() {
         navController = findNavController()
-        binding.apply {
-            Utils.setImageViewWithCoil(args.blogDetail.banner, ivBlog)
-            tvTitle.setText(args.blogDetail.post_title)
-            tvDate.setText(Utils.newDateFormat(args.blogDetail.post_date))
-            webView = binding.wb
-
-            if (isNetworkConnected()) {
-                val videoUrl = Utils.youtubeLinkFromString(args.blogDetail.post_content!!)
-                lifecycle.addObserver(binding.vd)
-                binding.vd.addYouTubePlayerListener(object : AbstractYouTubePlayerListener() {
-                    override fun onReady(youTubePlayer: YouTubePlayer) {
-                        try {
-                            val videoId = Utils.getYoutubeVideoId(videoUrl)
-                            youTubePlayer.loadVideo(videoId!!, 5f)
-                        } catch (e: Exception) {
-                            Log.d("videoexception", e.toString())
-                        }
-                    }
-                })
-                val content = args.blogDetail.post_content.toString().replace(videoUrl, "")
-
-                webView.apply {
-                    settings.javaScriptEnabled = true
-                    webViewClient = WebViewClient()
-                    loadData(content, "text/html; charset=utf-8", "UTF-8")
-                }
-            } else {
-                showSnackBar(getString(R.string.no_internet))
-            }
-        }
+        webView = binding.wb
+        setData()
 
     }
 
@@ -95,5 +69,46 @@ class BlogFragment : BaseFragmentWithoutVM<FragmentBlogBinding>() {
         super.onDestroy()
     }
 
+    fun setData() {
+        binding.apply {
+            Utils.setImageViewWithCoil(args.blogDetail.banner, ivBlog)
+            tvTitle.setText(args.blogDetail.post_title)
+            tvDate.setText(Utils.newDateFormat(args.blogDetail.post_date))
+        }
+        setYoutubeVideo()
+    }
+
+    fun setYoutubeVideo() {
+        if (isNetworkConnected()) {
+            val videoUrl = Utils.youtubeLinkFromString(args.blogDetail.post_content!!)
+            if (videoUrl.isNotEmpty()) {
+                lifecycle.addObserver(binding.vd)
+                binding.vd.addYouTubePlayerListener(object : AbstractYouTubePlayerListener() {
+                    override fun onReady(youTubePlayer: YouTubePlayer) {
+                        try {
+                            val videoId = Utils.getYoutubeVideoId(videoUrl)
+                            youTubePlayer.loadVideo(videoId!!, 5f)
+                        } catch (e: Exception) {
+                            Log.d("videoexception", e.toString())
+                        }
+                    }
+                })
+            }
+            setWebView(videoUrl)
+        } else {
+            showSnackBar(getString(R.string.no_internet))
+        }
+    }
+
+    private fun setWebView(videoUrl: String) {
+        var content = args.blogDetail.post_content.toString().replace(videoUrl, "")
+        content = Utils.removeHtmlTags(content)
+        webView.apply {
+            webViewClient = WebViewClient()
+            loadData(content, "text/html; charset=utf-8", "UTF-8")
+            settings.loadsImagesAutomatically = false
+            settings.javaScriptEnabled = true
+        }
+    }
 
 }

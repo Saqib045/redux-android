@@ -6,64 +6,36 @@
     android:layout_height="match_parent"
     android:background="@color/white"
     tools:context=".fragments.HomeFragment">
-
+    <ImageView
+        android:id="@+id/iv_logo"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_72sdp"
+        android:src="@drawable/homelogo"
+        android:paddingVertical="@dimen/margin_large"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/c_top"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/home_top_vector"
         android:paddingHorizontal="@dimen/margin_extra_large"
-        android:paddingBottom="@dimen/_6sdp"
+        android:paddingVertical="@dimen/_12sdp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/iv_logo">
 
-        <ImageView
-            android:id="@+id/iv_logo"
-            android:layout_width="@dimen/_60sdp"
-            android:layout_height="@dimen/_60sdp"
-            android:src="@drawable/app_con"
-            android:layout_marginTop="@dimen/margin_normal"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/welcome"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_5sdp"
-            android:layout_marginTop="@dimen/margin_extra_large"
-            android:fontFamily="@font/poppins"
-            android:text="@string/welcome_to"
-            android:textColor="@color/white"
-            android:textSize="@dimen/_14ssp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toEndOf="@id/iv_logo"
-            app:layout_constraintBottom_toTopOf="@id/welcome_two" />
-
-        <TextView
-            android:id="@+id/welcome_two"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/_5sdp"
-            android:fontFamily="@font/poppins"
-            android:text="@string/welcome_to_discover"
-            android:textColor="@color/white"
-            android:textSize="@dimen/_14ssp"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@id/iv_logo"
-            app:layout_constraintStart_toEndOf="@id/iv_logo"
-            />
 
         <androidx.cardview.widget.CardView
             android:id="@+id/l_lyout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_large"
             app:cardCornerRadius="@dimen/margin_normal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/welcome_two">
+            app:layout_constraintTop_toTopOf="parent">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -129,7 +101,7 @@
             android:textSize="@dimen/_14ssp"
             app:cornerRadius="@dimen/_10sdp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/welcome"
+            app:layout_constraintStart_toStartOf="@+id/l_lyout"
             app:layout_constraintTop_toBottomOf="@+id/l_lyout"
             app:strokeColor="@color/white" />
 
@@ -160,60 +132,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/c_top"
-        app:spanCount="2"
+        app:spanCount="3"
         tools:listitem="@layout/iv_category" />
-
-    <!--    <ScrollView-->
-    <!--        android:layout_width="match_parent"-->
-    <!--        android:layout_height="0dp"-->
-    <!--        app:layout_constraintBottom_toBottomOf="parent"-->
-    <!--        app:layout_constraintEnd_toEndOf="parent"-->
-    <!--        app:layout_constraintStart_toStartOf="parent"-->
-    <!--        app:layout_constraintTop_toBottomOf="@id/c_top">-->
-
-    <!--        <LinearLayout-->
-    <!--            android:id="@+id/l_layout"-->
-    <!--            android:layout_width="match_parent"-->
-    <!--            android:layout_height="0dp"-->
-    <!--            android:orientation="vertical"-->
-    <!--            android:paddingHorizontal="@dimen/_22sdp">-->
-
-    <!--            <LinearLayout-->
-    <!--                android:layout_width="match_parent"-->
-    <!--                android:layout_height="wrap_content"-->
-    <!--                android:orientation="horizontal">-->
-
-    <!--                <include-->
-
-    <!--                    layout="@layout/iv_category" />-->
-
-    <!--                <include-->
-
-    <!--                    layout="@layout/iv_category" />-->
-    <!--            </LinearLayout>-->
-
-    <!--            <LinearLayout-->
-    <!--                android:layout_width="match_parent"-->
-    <!--                android:layout_height="wrap_content"-->
-    <!--                android:orientation="horizontal">-->
-
-    <!--                <include layout="@layout/iv_category" />-->
-
-    <!--                <include layout="@layout/iv_category" />-->
-
-    <!--            </LinearLayout>-->
-
-    <!--            <LinearLayout-->
-    <!--                android:layout_width="match_parent"-->
-    <!--                android:layout_height="wrap_content"-->
-    <!--                android:orientation="horizontal">-->
-
-    <!--                <include layout="@layout/iv_category" />-->
-
-    <!--            </LinearLayout>-->
-
-
-    <!--        </LinearLayout>-->
-
-    <!--    </ScrollView>-->
 </androidx.constraintlayout.widget.ConstraintLayout>

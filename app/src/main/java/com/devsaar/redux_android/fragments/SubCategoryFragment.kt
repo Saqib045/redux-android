@@ -21,6 +21,8 @@ import com.devsaar.redux_android.databinding.FragmentHomeBinding
 import com.devsaar.redux_android.databinding.FragmentShoppingBinding
 import com.devsaar.redux_android.utils.Utils
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener
 
 
 class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
@@ -42,36 +44,8 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
 
     override fun init() {
         navController = findNavController()
-        binding.apply {
-            tvAbout.visibility=View.GONE
-            tvAboutValue.visibility=View.GONE
-            cDate.visibility=View.GONE
+        setData()
 
-            tvTitle.setText(args.subCategoryData.post_title)
-            tvOpen.visibility = View.VISIBLE
-            if (args.subCategoryData.ping_status=="closed") {
-                tvOpen.setTextColor(requireContext().resources.getColor(R.color.red))
-            }
-            tvOpen.setText(args.subCategoryData.ping_status)
-            if (args.subCategoryData.address != null) {
-                if (args.subCategoryData.address!!.isNotEmpty()) {
-                    tvLocation.visibility = View.VISIBLE
-                    location = args.subCategoryData.address!!
-                    tvLocation.setText(args.subCategoryData.address)
-                }
-            }
-            for (i in args.subCategoryData.post_metadata!!) {
-
-                if (i.thumbnail_image != null) {
-                    Utils.setImageViewWithCoil(i.thumbnail_image, ivEvent)
-                }
-            }
-            if (args.subCategoryData.post_content != null) {
-                tvAbout.visibility=View.VISIBLE
-                tvAboutValue.visibility=View.VISIBLE
-                tvAboutValue.setText(Html.fromHtml(args.subCategoryData.post_content))
-            }
-        }
     }
 
 
@@ -93,5 +67,60 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
         }
     }
 
+    fun setData() {
+        binding.apply {
+            tvAbout.visibility = View.GONE
+            tvAboutValue.visibility = View.GONE
+            cDate.visibility = View.GONE
+            tvTitle.setText(args.subCategoryData.post_title)
+            setYoutubeVideo()
+            tvOpen.visibility = View.VISIBLE
+            if (args.subCategoryData.ping_status == "closed") {
+                tvOpen.setTextColor(requireContext().resources.getColor(R.color.red))
+            }
+            tvOpen.setText(args.subCategoryData.ping_status)
+            if (args.subCategoryData.address != null) {
+                if (args.subCategoryData.address!!.isNotEmpty()) {
+                    tvLocation.visibility = View.VISIBLE
+                    location = args.subCategoryData.address!!
+                    tvLocation.setText(args.subCategoryData.address)
+                }
+            }
+            for (i in args.subCategoryData.post_metadata!!) {
+                if (i.meta_key == "gallery_image_ids" && i.images != null) {
+                    Utils.setImageViewWithCoil(i.images[0].guid, ivEvent)
+                }
+            }
+            if (args.subCategoryData.post_content != null) {
+                tvAbout.visibility = View.VISIBLE
+                tvAboutValue.visibility = View.VISIBLE
+                val content = args.subCategoryData.post_content.toString()
+                tvAboutValue.setText(Utils.removeHtmlTags(content))
+            }
+        }
+    }
+
+    fun setYoutubeVideo() {
+        if (isNetworkConnected()) {
+            val videoUrl = Utils.youtubeLinkFromString(args.subCategoryData.post_content!!)
+            Log.d("videurlgenerated", videoUrl.toString())
+            if (videoUrl.isNotEmpty()) {
+                binding.vd.visibility = View.VISIBLE
+                lifecycle.addObserver(binding.vd)
+                binding.vd.addYouTubePlayerListener(object : AbstractYouTubePlayerListener() {
+                    override fun onReady(youTubePlayer: YouTubePlayer) {
+                        try {
+                            val videoId = Utils.getYoutubeVideoId(videoUrl)
+                            youTubePlayer.loadVideo(videoId!!, 5f)
+                        } catch (e: Exception) {
+                            Log.d("videoexception", e.toString())
+                        }
+                    }
+                })
+            }
+        } else {
+            showSnackBar(getString(R.string.no_internet))
+        }
+    }
 
 }

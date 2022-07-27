@@ -3,7 +3,7 @@ package com.devsaar.redux_android.models.getpostresponse
 import android.os.Parcel
 import android.os.Parcelable
 
-data class MetaValue(
+data class GetPostMetaValue(
     val lp_post_banner: String?
 ) : Parcelable {
     constructor(parcel: Parcel) : this(parcel.readString()) {
@@ -17,12 +17,12 @@ data class MetaValue(
         return 0
     }
 
-    companion object CREATOR : Parcelable.Creator<MetaValue> {
-        override fun createFromParcel(parcel: Parcel): MetaValue {
-            return MetaValue(parcel)
+    companion object CREATOR : Parcelable.Creator<GetPostMetaValue> {
+        override fun createFromParcel(parcel: Parcel): GetPostMetaValue {
+            return GetPostMetaValue(parcel)
         }
 
-        override fun newArray(size: Int): Array<MetaValue?> {
+        override fun newArray(size: Int): Array<GetPostMetaValue?> {
             return arrayOfNulls(size)
         }
     }

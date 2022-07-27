@@ -5,7 +5,6 @@ import com.devsaar.redux_android.models.apireponse.ApiResponse
 import com.devsaar.redux_android.models.geteventsresponse.GetEventsResponse
 import com.devsaar.redux_android.models.getlistingcategoriesresponse.GetListingCategoriesResponse
 import com.devsaar.redux_android.models.getpostresponse.GetPostResponse
-import com.devsaar.redux_android.models.getsearchlistresponse.GetSearchListResponse
 import com.devsaar.redux_android.models.getsubcategoriesresponse.GetSubCategoriesResponse
 import retrofit2.Response
 import retrofit2.http.*
@@ -17,7 +16,7 @@ interface APIService {
     suspend fun getSearchList(
         @Field("what") what: String?,
         @Field("where") where: String?
-    ): Response<GetSearchListResponse>
+    ): Response<GetSubCategoriesResponse>
 
     @FormUrlEncoded
     @POST("getSubCategories")

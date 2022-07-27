@@ -5,12 +5,11 @@ import com.devsaar.redux_android.R
 import com.devsaar.redux_android.base.BaseRecyclerViewAdapter
 import com.devsaar.redux_android.databinding.IvBlogsBinding
 import com.devsaar.redux_android.fragments.BlogsFragmentDirections
-import com.devsaar.redux_android.fragments.EventsFragmentDirections
-import com.devsaar.redux_android.models.getpostresponse.GetPostData
+import com.devsaar.redux_android.models.getpostresponse.PostData
 import com.devsaar.redux_android.utils.Utils
 
 class PostsAdapter(val navController: NavController) :
-    BaseRecyclerViewAdapter<GetPostData, IvBlogsBinding>() {
+    BaseRecyclerViewAdapter<PostData, IvBlogsBinding>() {
     override fun getLayout() = R.layout.iv_blogs
 
     override fun onBindViewHolder(

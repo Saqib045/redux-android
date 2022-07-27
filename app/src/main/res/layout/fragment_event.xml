@@ -30,7 +30,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/loading" />
+                app:srcCompat="@drawable/imagecomingsoon" />
 
             <ImageView
                 android:id="@+id/iv_back"
@@ -60,7 +60,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_40sdp"
                 android:fontFamily="@font/poppins"
-                android:text="International Band Music Concert"
                 android:textAlignment="center"
                 android:textColor="@color/black"
                 android:textSize="@dimen/_20ssp"
@@ -68,7 +67,8 @@
                 app:color_list="@array/textview_colors"
                 app:gradient_direction="right"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent" />
+                app:layout_constraintStart_toStartOf="parent"
+                tools:text="International Band Music Concert" />
 
             <TextView
                 android:id="@+id/tv_open"
@@ -91,7 +91,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/margin_large"
             android:layout_marginTop="@dimen/margin_xx_large"
-            android:layout_marginEnd="@dimen/margin_extra_large">
+            android:layout_marginEnd="@dimen/margin_extra_large"
+            android:visibility="gone">
 
             <ImageView
                 android:id="@+id/iv_date"
@@ -100,7 +101,7 @@
                 android:contentDescription="@string/image"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/date" />
+                app:srcCompat="@drawable/clockicon" />
 
             <TextView
                 android:id="@+id/tv_date"
@@ -109,12 +110,12 @@
                 android:layout_marginStart="@dimen/margin_large"
                 android:layout_marginTop="@dimen/_2sdp"
                 android:fontFamily="@font/poppins"
-                android:text="@string/date"
                 android:textColor="#120D26"
                 android:textSize="@dimen/text_size_normal"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/iv_date"
-                app:layout_constraintTop_toTopOf="@id/iv_date" />
+                app:layout_constraintTop_toTopOf="@id/iv_date"
+                tools:text="@string/date" />
 
             <TextView
                 android:id="@+id/tv_time"
@@ -123,12 +124,12 @@
                 android:layout_marginStart="@dimen/margin_large"
                 android:layout_marginTop="@dimen/_2sdp"
                 android:fontFamily="@font/poppins"
-                android:text="4:00PM - 9:00PM"
                 android:textColor="#747688"
                 android:textSize="@dimen/text_size_small"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/iv_date"
-                app:layout_constraintTop_toBottomOf="@id/tv_date" />
+                app:layout_constraintTop_toBottomOf="@id/tv_date"
+                tools:text="4:00PM - 9:00PM" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -137,7 +138,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/margin_large"
             android:layout_marginTop="@dimen/margin_extra_large"
-            android:layout_marginEnd="@dimen/margin_extra_large">
+            android:layout_marginEnd="@dimen/margin_extra_large"
+            android:visibility="gone">
 
             <ImageView
                 android:id="@+id/iv_location"
@@ -155,12 +157,114 @@
                 android:layout_marginStart="@dimen/margin_large"
                 android:layout_marginTop="@dimen/_2sdp"
                 android:fontFamily="@font/poppins"
-                android:text="Gala Convention Center"
                 android:textColor="#120D26"
                 android:textSize="@dimen/text_size_normal"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/iv_location"
-                app:layout_constraintTop_toTopOf="@id/iv_location" />
+                app:layout_constraintTop_toTopOf="@id/iv_location"
+                tools:text="Gala Convention Center" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/c_phone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_large"
+            android:layout_marginTop="@dimen/margin_extra_large"
+            android:layout_marginEnd="@dimen/margin_extra_large"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/iv_phone"
+                android:layout_width="@dimen/_44sdp"
+                android:layout_height="@dimen/_44sdp"
+                android:contentDescription="@string/image"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@drawable/phone" />
+
+            <TextView
+                android:id="@+id/tv_phone"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_large"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:fontFamily="@font/poppins"
+                android:textColor="#120D26"
+                android:textSize="@dimen/text_size_normal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/iv_phone"
+                app:layout_constraintTop_toTopOf="@id/iv_phone"
+                tools:text="Gala Convention Center" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/c_web"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_large"
+            android:layout_marginTop="@dimen/margin_extra_large"
+            android:layout_marginEnd="@dimen/margin_extra_large"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/iv_web"
+                android:layout_width="@dimen/_44sdp"
+                android:layout_height="@dimen/_44sdp"
+                android:contentDescription="@string/image"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@drawable/website" />
+
+            <TextView
+                android:id="@+id/tv_web"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_large"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:fontFamily="@font/poppins"
+                android:textColor="#120D26"
+                android:textSize="@dimen/text_size_normal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/iv_web"
+                app:layout_constraintTop_toTopOf="@id/iv_web"
+                tools:text="Gala Convention Center" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/c_clock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_large"
+            android:layout_marginTop="@dimen/margin_extra_large"
+            android:layout_marginEnd="@dimen/margin_extra_large"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/iv_clock"
+                android:layout_width="@dimen/_44sdp"
+                android:layout_height="@dimen/_44sdp"
+                android:contentDescription="@string/image"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@drawable/clockicon" />
+
+            <TextView
+                android:id="@+id/tv_clock"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_large"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:fontFamily="@font/poppins"
+                android:textColor="#120D26"
+                android:textSize="@dimen/text_size_normal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/iv_clock"
+                app:layout_constraintTop_toTopOf="@id/iv_clock"
+                tools:text="Gala Convention Center" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -171,6 +275,47 @@
             android:layout_margin="@dimen/margin_extra_large"
             android:orientation="vertical">
 
+            <com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView
+                android:id="@+id/vd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_large"
+                android:visibility="gone"
+                app:autoPlay="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/iv_back" />
+
+            <LinearLayout
+                android:id="@+id/c_categories"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="@string/about_event"
+                    android:textColor="#120D26"
+                    android:textSize="@dimen/text_size_bigger" />
+
+                <TextView
+                    android:id="@+id/tv_categories_value"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_small"
+                    android:fontFamily="@font/poppins"
+                    android:textColor="#120D26"
+                    android:textSize="@dimen/text_size_normal"
+                    tools:text="@string/lorem_long" />
+            </LinearLayout>
+            <ExpandableListView
+                android:id="@+id/expendableList"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:divider="@android:color/background_light"
+                android:dividerHeight="0.5dp" />
 
             <TextView
                 android:id="@+id/tv_about"
@@ -187,9 +332,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_small"
                 android:fontFamily="@font/poppins"
-                android:text="@string/lorem_long"
                 android:textColor="#120D26"
-                android:textSize="@dimen/text_size_normal" />
+                android:textSize="@dimen/text_size_normal"
+                tools:text="@string/lorem_long" />
 
         </LinearLayout>
 

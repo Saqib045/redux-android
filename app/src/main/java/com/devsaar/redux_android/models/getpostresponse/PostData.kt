@@ -1,22 +1,17 @@
-package com.devsaar.redux_android.models.getsearchlistresponse
+package com.devsaar.redux_android.models.getpostresponse
 
 import android.os.Parcel
 import android.os.Parcelable
 
-data class GetSearchListData(
+data class PostData(
     val ID: Int,
-    val address: String?,
+    val banner: String?,
     val comment_count: Int,
     val comment_status: String?,
     val count: Int,
     val description: String?,
     val guid: String?,
-    val latitude: String?,
-    val longitude: String?,
     val menu_order: Int,
-    val meta_id: Int,
-    val meta_key: String?,
-    val meta_value: String?,
     val object_id: Int,
     val parent: Int,
     val ping_status: String?,
@@ -27,7 +22,7 @@ data class GetSearchListData(
     val post_date: String?,
     val post_date_gmt: String?,
     val post_excerpt: String?,
-    val post_metadata: List<GetSearchListPostMetadata>?,
+    val post_metadata: List<GetPostMetadata>?,
     val post_mime_type: String?,
     val post_modified: String?,
     val post_modified_gmt: String?,
@@ -51,12 +46,7 @@ data class GetSearchListData(
         parcel.readInt(),
         parcel.readString(),
         parcel.readString(),
-        parcel.readString(),
-        parcel.readString(),
         parcel.readInt(),
-        parcel.readInt(),
-        parcel.readString(),
-        parcel.readString(),
         parcel.readInt(),
         parcel.readInt(),
         parcel.readString(),
@@ -67,7 +57,7 @@ data class GetSearchListData(
         parcel.readString(),
         parcel.readString(),
         parcel.readString(),
-        parcel.createTypedArrayList(GetSearchListPostMetadata),
+        parcel.createTypedArrayList(GetPostMetadata),
         parcel.readString(),
         parcel.readString(),
         parcel.readString(),
@@ -87,18 +77,13 @@ data class GetSearchListData(
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeInt(ID)
-        parcel.writeString(address)
+        parcel.writeString(banner)
         parcel.writeInt(comment_count)
         parcel.writeString(comment_status)
         parcel.writeInt(count)
         parcel.writeString(description)
         parcel.writeString(guid)
-        parcel.writeString(latitude)
-        parcel.writeString(longitude)
         parcel.writeInt(menu_order)
-        parcel.writeInt(meta_id)
-        parcel.writeString(meta_key)
-        parcel.writeString(meta_value)
         parcel.writeInt(object_id)
         parcel.writeInt(parent)
         parcel.writeString(ping_status)
@@ -130,12 +115,12 @@ data class GetSearchListData(
         return 0
     }
 
-    companion object CREATOR : Parcelable.Creator<GetSearchListData> {
-        override fun createFromParcel(parcel: Parcel): GetSearchListData {
-            return GetSearchListData(parcel)
+    companion object CREATOR : Parcelable.Creator<PostData> {
+        override fun createFromParcel(parcel: Parcel): PostData {
+            return PostData(parcel)
         }
 
-        override fun newArray(size: Int): Array<GetSearchListData?> {
+        override fun newArray(size: Int): Array<PostData?> {
             return arrayOfNulls(size)
         }
     }

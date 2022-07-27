@@ -5,6 +5,7 @@ import android.os.Parcelable
 
 data class GetEventsData(
     val ID: Int,
+    val categories: List<String>?,
     val comment_count: Int,
     val comment_status: String?,
     val count: Int,
@@ -21,7 +22,7 @@ data class GetEventsData(
     val post_date: String?,
     val post_date_gmt: String?,
     val post_excerpt: String?,
-    val post_metadata: List<PostMetadata>?,
+    val post_metadata: List<GetEventsPostMetadata>?,
     val post_mime_type: String?,
     val post_modified: String?,
     val post_modified_gmt: String?,
@@ -39,6 +40,7 @@ data class GetEventsData(
 ) : Parcelable {
     constructor(parcel: Parcel) : this(
         parcel.readInt(),
+        parcel.createStringArrayList(),
         parcel.readInt(),
         parcel.readString(),
         parcel.readInt(),
@@ -55,7 +57,7 @@ data class GetEventsData(
         parcel.readString(),
         parcel.readString(),
         parcel.readString(),
-        parcel.createTypedArrayList(PostMetadata),
+        parcel.createTypedArrayList(GetEventsPostMetadata),
         parcel.readString(),
         parcel.readString(),
         parcel.readString(),
@@ -75,6 +77,7 @@ data class GetEventsData(
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeInt(ID)
+        parcel.writeStringList(categories)
         parcel.writeInt(comment_count)
         parcel.writeString(comment_status)
         parcel.writeInt(count)

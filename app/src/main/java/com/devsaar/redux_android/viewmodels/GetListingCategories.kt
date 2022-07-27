@@ -4,7 +4,6 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.devsaar.redux_android.models.geteventsresponse.GetEventsResponse
 import com.devsaar.redux_android.models.getlistingcategoriesresponse.GetListingCategoriesResponse
 import com.devsaar.redux_android.repository.Repository
 import kotlinx.coroutines.Dispatchers

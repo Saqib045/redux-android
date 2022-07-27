@@ -65,6 +65,10 @@ object Utils {
         return BitmapFactory.decodeByteArray(decodedString, 0, decodedString.size)
     }
 
+    fun removeHtmlTags(content:String):String {
+       return content.replace("/<(.|\n)*?>/g", "")
+    }
+
     //Load youtube video id from url
     fun getYoutubeVideoId(videoUrl: String?): String? {
         val expression =
@@ -749,7 +753,7 @@ object Utils {
                     // Handle the successful result.
                 },
                 onError = { error ->
-                    ivImage.load(R.drawable.loading)
+                    ivImage.load(R.drawable.imagecomingsoon)
 
                     // Handle the error drawable.
                 }

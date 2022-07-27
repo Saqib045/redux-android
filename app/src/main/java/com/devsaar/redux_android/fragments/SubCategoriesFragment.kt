@@ -1,8 +1,6 @@
 package com.devsaar.redux_android.fragments
 
 import android.os.Bundle
-import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,26 +9,20 @@ import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.devsaar.redux_android.R
-import com.devsaar.redux_android.adapters.CategoriesAdapter
 import com.devsaar.redux_android.adapters.SubCategoriesAdapter
-import com.devsaar.redux_android.base.BaseActivityWithoutVM
 import com.devsaar.redux_android.base.BaseFragment
-import com.devsaar.redux_android.base.BaseFragmentWithoutVM
-import com.devsaar.redux_android.databinding.FragmentHomeBinding
 import com.devsaar.redux_android.databinding.FragmentShoppingBinding
 import com.devsaar.redux_android.enumclasses.ResponseStatus
-import com.devsaar.redux_android.models.getsubcategoriesresponse.GetSubCategoriesData
-import com.devsaar.redux_android.models.getsubcategoriesresponse.GetSubCategoriesResponse
+import com.devsaar.redux_android.models.getsubcategoriesresponse.SubCategoriesData
 import com.devsaar.redux_android.network.RetrofitClient
 import com.devsaar.redux_android.repository.Repository
 import com.devsaar.redux_android.viewmodels.GetSubCategories
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 
 class SubCategoriesFragment : BaseFragment<FragmentShoppingBinding,GetSubCategories>() {
     private lateinit var navController: NavController
     val args: SubCategoriesFragmentArgs by navArgs()
-    private var categoriesList = mutableListOf<GetSubCategoriesData>()
+    private var categoriesList = mutableListOf<SubCategoriesData>()
     private val categoriesAdapter by lazy {
         SubCategoriesAdapter(navController,requireContext())
     }
@@ -98,8 +90,10 @@ class SubCategoriesFragment : BaseFragment<FragmentShoppingBinding,GetSubCategor
                             showToast(message)
                         }
                         ResponseStatus.Success.value -> {
-                            for (i in data) {
-                                categoriesList.add(i)
+                            for (i in data.data!!) {
+                                if (i.post_title!="Bartlett Activities Center (Formerly Grammar School)") {
+                                    categoriesList.add(i)
+                                }
                             }
                             categoriesAdapter.notifyDataSetChanged()
                         }

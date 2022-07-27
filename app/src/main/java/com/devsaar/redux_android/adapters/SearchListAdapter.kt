@@ -3,19 +3,15 @@ package com.devsaar.redux_android.adapters
 import android.content.Context
 import android.view.View
 import androidx.navigation.NavController
-import coil.load
 import com.devsaar.redux_android.R
 import com.devsaar.redux_android.base.BaseRecyclerViewAdapter
-import com.devsaar.redux_android.databinding.IvBlogsBinding
 import com.devsaar.redux_android.databinding.IvShoppingBinding
-import com.devsaar.redux_android.fragments.BlogsFragmentDirections
 import com.devsaar.redux_android.fragments.SearchListFragmentDirections
-import com.devsaar.redux_android.models.getpostresponse.GetPostData
-import com.devsaar.redux_android.models.getsearchlistresponse.GetSearchListData
+import com.devsaar.redux_android.models.getsubcategoriesresponse.SubCategoriesData
 import com.devsaar.redux_android.utils.Utils
 
 class SearchListAdapter (val navController: NavController,val context: Context) :
-    BaseRecyclerViewAdapter<GetSearchListData, IvShoppingBinding>() {
+    BaseRecyclerViewAdapter<SubCategoriesData, IvShoppingBinding>() {
     override fun getLayout() = R.layout.iv_shopping
 
     override fun onBindViewHolder(

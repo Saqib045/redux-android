@@ -23,9 +23,9 @@ import com.devsaar.redux_android.viewmodels.GetListingCategories
 class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
     private lateinit var navController: NavController
     private var categoriesList = mutableListOf<GetListingCategoriesData>()
-    private var setData=false
+    private var setData = false
     private val categoriesAdapter by lazy {
-        CategoriesAdapter(navController)
+        CategoriesAdapter(navController,requireContext())
     }
 
     override fun getViewBinding(
@@ -46,8 +46,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
             rvCategories.adapter = categoriesAdapter
             categoriesAdapter.addItems(categoriesList)
         }
-        if (setData==false) {
-            setData=true
+        if (setData == false) {
+            setData = true
             callGetCategoriesApi()
         }
     }
@@ -63,7 +63,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
             btnSearch.setOnClickListener {
                 validateSearchData()
             }
-           handleSearchEdittext()
+            handleSearchEdittext()
 
         }
     }
@@ -97,6 +97,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
                                     categoriesList.add(i)
                                 }
                             }
+                            setStaticData()
                             categoriesAdapter.notifyDataSetChanged()
                         }
                     }
@@ -118,7 +119,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
 
             if (isEmpty(etWhat) && isEmpty(etWhere)) {
                 showSnackBar("Please select WHAT or WHERE")
-            }  else {
+            } else {
                 val action = HomeFragmentDirections.actionHomeFragmentToSearchListFragment(
                     getText(etWhat), getText(etWhere)
                 )
@@ -149,12 +150,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
         val whereItems = listOf("City", "Temple,Tx", "Evant,Tx", "TX", "Bartlett,Tx", "Kempner,Tx")
         val whereAdapter =
             ArrayAdapter(requireContext(), R.layout.iv_drop_down_list, R.id.tv, whereItems)
-        binding.etWhat.threshold=1
-        binding.etWhere.threshold=1
+        binding.etWhat.threshold = 1
+        binding.etWhere.threshold = 1
         binding.etWhere.setAdapter(whereAdapter)
     }
 
-    private fun  handleSearchEdittext() {
+    private fun handleSearchEdittext() {
         binding.apply {
             etWhat.setOnFocusChangeListener(OnFocusChangeListener { v, hasFocus ->
                 if (hasFocus)
@@ -169,5 +170,26 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
                     etWhere.setHint("Your hint")
             })
         }
+    }
+
+    private fun setStaticData() {
+        categoriesList.add(
+            GetListingCategoriesData(
+            0,
+            null,
+            0,
+            null,
+            null,
+            "Counties",
+            0,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0
+
+        )
+        )
     }
 }

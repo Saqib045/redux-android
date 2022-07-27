@@ -4,15 +4,14 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.devsaar.redux_android.models.getpostresponse.GetPostResponse
-import com.devsaar.redux_android.models.getsearchlistresponse.GetSearchListResponse
+import com.devsaar.redux_android.models.getsubcategoriesresponse.GetSubCategoriesResponse
 import com.devsaar.redux_android.repository.Repository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 class GetSearchList : ViewModel() {
-    private var getSearchListLiveData = MutableLiveData<GetSearchListResponse?>()
-    val geGetSearchListData: LiveData<GetSearchListResponse?> get() = getSearchListLiveData
+    private var getSearchListLiveData = MutableLiveData<GetSubCategoriesResponse?>()
+    val geGetSearchListData: LiveData<GetSubCategoriesResponse?> get() = getSearchListLiveData
 
     init {
         getSearchListLiveData.value = null

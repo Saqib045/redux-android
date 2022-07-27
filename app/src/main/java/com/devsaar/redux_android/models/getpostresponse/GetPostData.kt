@@ -4,111 +4,51 @@ import android.os.Parcel
 import android.os.Parcelable
 
 data class GetPostData(
-    val ID: Int,
-    val banner: String?,
-    val comment_count: Int,
-    val comment_status: String?,
-    val count: Int,
-    val description: String?,
-    val guid: String?,
-    val menu_order: Int,
-    val object_id: Int,
-    val parent: Int,
-    val ping_status: String?,
-    val pinged: String?,
-    val post_author: Int,
-    val post_content: String?,
-    val post_content_filtered: String?,
-    val post_date: String?,
-    val post_date_gmt: String?,
-    val post_excerpt: String?,
-    val post_metadata: List<PostsMetadata>?,
-    val post_mime_type: String?,
-    val post_modified: String?,
-    val post_modified_gmt: String?,
-    val post_name: String?,
-    val post_parent: Int,
-    val post_password: String?,
-    val post_status: String?,
-    val post_title: String?,
-    val post_type: String?,
-    val taxonomy: String?,
-    val term_id: Int,
-    val term_order: Int,
-    val term_taxonomy_id: Int,
-    val to_ping: String?
+    val current_page: Int,
+    val `data`: List<PostData>?,
+    val first_page_url: String?,
+    val from: Int,
+    val last_page: Int,
+    val last_page_url: String?,
+    val links: List<GetPostLink>?,
+    val next_page_url: String?,
+    val path: String?,
+    val per_page: Int,
+    val prev_page_url: String?,
+    val to: Int,
+    val total: Int
 ) : Parcelable {
     constructor(parcel: Parcel) : this(
         parcel.readInt(),
+        parcel.createTypedArrayList(PostData),
+        parcel.readString(),
+        parcel.readInt(),
+        parcel.readInt(),
+        parcel.readString(),
+        parcel.createTypedArrayList(GetPostLink),
+        parcel.readString(),
         parcel.readString(),
         parcel.readInt(),
         parcel.readString(),
         parcel.readInt(),
-        parcel.readString(),
-        parcel.readString(),
-        parcel.readInt(),
-        parcel.readInt(),
-        parcel.readInt(),
-        parcel.readString(),
-        parcel.readString(),
-        parcel.readInt(),
-        parcel.readString(),
-        parcel.readString(),
-        parcel.readString(),
-        parcel.readString(),
-        parcel.readString(),
-        parcel.createTypedArrayList(PostsMetadata),
-        parcel.readString(),
-        parcel.readString(),
-        parcel.readString(),
-        parcel.readString(),
-        parcel.readInt(),
-        parcel.readString(),
-        parcel.readString(),
-        parcel.readString(),
-        parcel.readString(),
-        parcel.readString(),
-        parcel.readInt(),
-        parcel.readInt(),
-        parcel.readInt(),
-        parcel.readString()
+        parcel.readInt()
     ) {
     }
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
-        parcel.writeInt(ID)
-        parcel.writeString(banner)
-        parcel.writeInt(comment_count)
-        parcel.writeString(comment_status)
-        parcel.writeInt(count)
-        parcel.writeString(description)
-        parcel.writeString(guid)
-        parcel.writeInt(menu_order)
-        parcel.writeInt(object_id)
-        parcel.writeInt(parent)
-        parcel.writeString(ping_status)
-        parcel.writeString(pinged)
-        parcel.writeInt(post_author)
-        parcel.writeString(post_content)
-        parcel.writeString(post_content_filtered)
-        parcel.writeString(post_date)
-        parcel.writeString(post_date_gmt)
-        parcel.writeString(post_excerpt)
-        parcel.writeTypedList(post_metadata)
-        parcel.writeString(post_mime_type)
-        parcel.writeString(post_modified)
-        parcel.writeString(post_modified_gmt)
-        parcel.writeString(post_name)
-        parcel.writeInt(post_parent)
-        parcel.writeString(post_password)
-        parcel.writeString(post_status)
-        parcel.writeString(post_title)
-        parcel.writeString(post_type)
-        parcel.writeString(taxonomy)
-        parcel.writeInt(term_id)
-        parcel.writeInt(term_order)
-        parcel.writeInt(term_taxonomy_id)
-        parcel.writeString(to_ping)
+        parcel.writeInt(current_page)
+        parcel.writeTypedList(data)
+        parcel.writeString(first_page_url)
+        parcel.writeInt(from)
+        parcel.writeInt(last_page)
+        parcel.writeString(last_page_url)
+        parcel.writeTypedList(links)
+        parcel.writeString(next_page_url)
+        parcel.writeString(path)
+        parcel.writeInt(per_page)
+        parcel.writeString(prev_page_url)
+        parcel.writeInt(to)
+        parcel.writeInt(total)
     }
 
     override fun describeContents(): Int {
