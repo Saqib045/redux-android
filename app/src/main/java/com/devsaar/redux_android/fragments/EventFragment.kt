@@ -143,9 +143,11 @@ class EventFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
                     endDateUTC = i.meta_value!!
                 }
                 if (i.meta_key == "_EventURL") {
-                    cWeb.visibility = View.VISIBLE
-                    webUrl = i.meta_value!!
-                    tvWeb.setText(i.meta_value)
+                    if (i.meta_value!!.trim { it <= ' ' }.isNotEmpty()) {
+                        cWeb.visibility = View.VISIBLE
+                        webUrl = i.meta_value!!
+                        tvWeb.setText(i.meta_value)
+                    }
                 }
             }
         }

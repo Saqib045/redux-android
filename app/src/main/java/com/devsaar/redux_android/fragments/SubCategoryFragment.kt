@@ -1,26 +1,21 @@
 package com.devsaar.redux_android.fragments
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
-import android.text.Html
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.devsaar.redux_android.R
-import com.devsaar.redux_android.base.BaseActivityWithoutVM
-import com.devsaar.redux_android.base.BaseFragment
+import com.devsaar.redux_android.adapters.BusinessHourAdapter
 import com.devsaar.redux_android.base.BaseFragmentWithoutVM
 import com.devsaar.redux_android.databinding.FragmentEventBinding
-import com.devsaar.redux_android.databinding.FragmentEventsBinding
-import com.devsaar.redux_android.databinding.FragmentHomeBinding
-import com.devsaar.redux_android.databinding.FragmentShoppingBinding
+import com.devsaar.redux_android.models.getsubcategoriesresponse.Monday
 import com.devsaar.redux_android.utils.Utils
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener
 
@@ -29,6 +24,11 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
     private lateinit var navController: NavController
     val args: SubCategoryFragmentArgs by navArgs()
     var location = ""
+    var webUrl = ""
+    var phone = ""
+    private var businessHoursList = mutableListOf<Monday>()
+    var businessHoursAdapter: BusinessHourAdapter? = null
+
 
     override fun getViewBinding(
         inflater: LayoutInflater,
@@ -45,7 +45,7 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
     override fun init() {
         navController = findNavController()
         setData()
-
+        setBusinessHours()
     }
 
 
@@ -64,24 +64,31 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
                     )
                 }
             }
+            cWeb.setOnClickListener {
+                val openURL = Intent(Intent.ACTION_VIEW)
+                openURL.data = Uri.parse(webUrl)
+                startActivity(openURL)
+            }
+            cPhone.setOnClickListener {
+                Utils.makeACall(requireContext(),phone)
+            }
         }
     }
 
     fun setData() {
         binding.apply {
-            tvAbout.visibility = View.GONE
-            tvAboutValue.visibility = View.GONE
-            cDate.visibility = View.GONE
             tvTitle.setText(args.subCategoryData.post_title)
-            setYoutubeVideo()
             tvOpen.visibility = View.VISIBLE
             if (args.subCategoryData.ping_status == "closed") {
+
                 tvOpen.setTextColor(requireContext().resources.getColor(R.color.red))
             }
+            cDate.visibility=View.VISIBLE
+            tvDate.setText("${args.subCategoryData.ping_status} now")
             tvOpen.setText(args.subCategoryData.ping_status)
             if (args.subCategoryData.address != null) {
                 if (args.subCategoryData.address!!.isNotEmpty()) {
-                    tvLocation.visibility = View.VISIBLE
+                    cLocation.visibility = View.VISIBLE
                     location = args.subCategoryData.address!!
                     tvLocation.setText(args.subCategoryData.address)
                 }
@@ -97,7 +104,22 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
                 val content = args.subCategoryData.post_content.toString()
                 tvAboutValue.setText(Utils.removeHtmlTags(content))
             }
+            if (args.subCategoryData.website != null) {
+                if (args.subCategoryData.website!!.trim { it <= ' ' }.isNotEmpty()) {
+                    webUrl=args.subCategoryData.website!!
+                    cWeb.visibility = View.VISIBLE
+                    tvWeb.setText(args.subCategoryData.website)
+                }
+            }
+            if (args.subCategoryData.phone != null) {
+                if (args.subCategoryData.phone!!.trim { it <= ' ' }.isNotEmpty()) {
+                    phone=args.subCategoryData.phone!!
+                    cPhone.visibility = View.VISIBLE
+                    tvPhone.setText(args.subCategoryData.phone)
+                }
+            }
         }
+        setYoutubeVideo()
     }
 
     fun setYoutubeVideo() {
@@ -123,4 +145,84 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
         }
     }
 
+
+    fun setBusinessHours() {
+        args.subCategoryData.apply {
+            if (business_hours != null) {
+                if (business_hours.Monday != null) {
+                    businessHoursList.add(
+                        Monday(
+                            business_hours.Monday.close,
+                            business_hours.Monday.open,
+                            "Monday"
+                        )
+                    )
+                }
+                if (business_hours.Tuesday != null) {
+                    businessHoursList.add(
+                        Monday(
+                            business_hours.Tuesday.close,
+                            business_hours.Tuesday.open,
+                            "Tuesday"
+                        )
+                    )
+                }
+                if (business_hours.Wednesday != null) {
+                    businessHoursList.add(
+                        Monday(
+                            business_hours.Wednesday.close,
+                            business_hours.Wednesday.open,
+                            "Wednesday"
+                        )
+                    )
+                }
+                if (business_hours.Thursday != null) {
+                    businessHoursList.add(
+                        Monday(
+                            business_hours.Thursday.close,
+                            business_hours.Thursday.open,
+                            "Thursday"
+                        )
+                    )
+                }
+                if (business_hours.Friday != null) {
+                    businessHoursList.add(
+                        Monday(
+                            business_hours.Friday.close,
+                            business_hours.Friday.open,
+                            "Friday"
+                        )
+                    )
+                }
+                if (business_hours.Saturday != null) {
+                    businessHoursList.add(
+                        Monday(
+                            business_hours.Saturday.close,
+                            business_hours.Saturday.open,
+                            "Saturday"
+                        )
+                    )
+                }
+                if (business_hours.Sunday != null) {
+                    businessHoursList.add(
+                        Monday(
+                            business_hours.Sunday.close,
+                            business_hours.Sunday.open,
+                            "Sunday"
+                        )
+                    )
+                }
+                setAdapter()
+            }
+        }
+
+    }
+
+    fun setAdapter() {
+        binding.lBusinessHour.visibility = View.VISIBLE
+        businessHoursAdapter = BusinessHourAdapter(navController)
+        businessHoursAdapter!!.addItems(businessHoursList)
+        binding.rvBusinessHour.adapter = businessHoursAdapter
+
+    }
 }

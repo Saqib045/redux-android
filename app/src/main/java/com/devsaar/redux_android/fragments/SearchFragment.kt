@@ -1,30 +1,23 @@
 package com.devsaar.redux_android.fragments
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.text.Html
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ExpandableListAdapter
-import android.widget.ExpandableListView
-import android.widget.Toast
-import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.devsaar.redux_android.R
-import com.devsaar.redux_android.adapters.CustomExpandableList
-import com.devsaar.redux_android.base.BaseActivityWithoutVM
-import com.devsaar.redux_android.base.BaseFragment
+import com.devsaar.redux_android.adapters.BusinessHourAdapter
 import com.devsaar.redux_android.base.BaseFragmentWithoutVM
 import com.devsaar.redux_android.databinding.FragmentEventBinding
-import com.devsaar.redux_android.databinding.FragmentEventsBinding
-import com.devsaar.redux_android.databinding.FragmentHomeBinding
-import com.devsaar.redux_android.databinding.FragmentShoppingBinding
+import com.devsaar.redux_android.models.getsubcategoriesresponse.Monday
 import com.devsaar.redux_android.utils.Utils
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener
 
@@ -36,9 +29,10 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
     var startDateUTC = ""
     var endDateUTC = ""
     var webUrl = ""
-    val expandableListDetail = HashMap<String, List<String>>()
-    private var adapter: ExpandableListAdapter? = null
-    private var titleList: List<String>? = null
+    var phone = ""
+    private var businessHoursList = mutableListOf<Monday>()
+    var businessHoursAdapter: BusinessHourAdapter? = null
+
     override fun getViewBinding(
         inflater: LayoutInflater,
         container: ViewGroup?
@@ -53,9 +47,8 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
 
     override fun init() {
         navController = findNavController()
-//        initExpandList()
         setData()
-
+        setBusinessHours()
     }
 
 
@@ -73,6 +66,14 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
                         requireActivity()
                     )
                 }
+            }
+            cWeb.setOnClickListener {
+                val openURL = Intent(Intent.ACTION_VIEW)
+                openURL.data = Uri.parse(webUrl)
+                startActivity(openURL)
+            }
+            cPhone.setOnClickListener {
+                Utils.makeACall(requireContext(),phone)
             }
         }
     }
@@ -127,9 +128,7 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
 
     fun setEventDetail() {
         binding.apply {
-            if (args.serachData.meta_value!!.isNotEmpty()) {
-                Utils.setImageViewWithCoil(args.serachData.meta_value, ivEvent)
-            }
+
             tvAbout.visibility = View.GONE
             tvAboutValue.visibility = View.GONE
             cDate.visibility = View.GONE
@@ -146,22 +145,26 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
             }
             if (args.serachData.address != null) {
                 if (args.serachData.address!!.isNotEmpty()) {
-                    tvLocation.visibility = View.VISIBLE
+                    cLocation.visibility = View.VISIBLE
                     location = args.serachData.address!!
                     tvLocation.setText(args.serachData.address)
                 }
             }
+            if (args.serachData.website != null) {
+                if (args.serachData.website!!.trim { it <= ' ' }.isNotEmpty()) {
+                    webUrl=args.serachData.website!!
+                    cWeb.visibility = View.VISIBLE
+                    tvWeb.setText(args.serachData.website)
+                }
+            }
+            if (args.serachData.phone != null) {
+                if (args.serachData.phone!!.trim { it <= ' ' }.isNotEmpty()) {
+                    phone=args.serachData.phone!!
+                    cPhone.visibility = View.VISIBLE
+                    tvPhone.setText(args.serachData.phone)
+                }
+            }
             for (i in args.serachData.post_metadata!!) {
-//                if (i.image != null) {
-//                    Utils.setImageViewWithCoil(i.image, ivEvent)
-//                }
-//                if (i.meta_key == "_EventVenueID") {
-//                    if (i.event_detail!!.trim { it <= ' ' }.isNotEmpty()) {
-//                        cLocation.visibility = View.VISIBLE
-//                        location = i.event_detail!!
-//                        tvLocation.setText(i.event_detail)
-//                    }
-//                }
                 if (i.meta_key == "_EventStartDateUTC") {
                     cDate.visibility = View.VISIBLE
                     startDateUTC = i.meta_value!!
@@ -170,74 +173,91 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
                     cDate.visibility = View.VISIBLE
                     endDateUTC = i.meta_value!!
                 }
-                if (i.meta_key == "_EventURL") {
-                    cWeb.visibility = View.VISIBLE
-                    webUrl = i.meta_value!!
-                    tvWeb.setText(i.meta_value)
+                if (i.meta_key == "_thumbnail_id"&& i.thumbnail_image != null) {
+                    Utils.setImageViewWithCoil(i.thumbnail_image, ivEvent)
                 }
             }
         }
     }
+    fun setBusinessHours() {
+        args.serachData.apply {
+            if (business_hours != null) {
+                if (business_hours.Monday != null) {
+                    businessHoursList.add(
+                        Monday(
+                            business_hours.Monday.close,
+                            business_hours.Monday.open,
+                            "Monday"
+                        )
+                    )
+                }
+                if (business_hours.Tuesday != null) {
+                    businessHoursList.add(
+                        Monday(
+                            business_hours.Tuesday.close,
+                            business_hours.Tuesday.open,
+                            "Tuesday"
+                        )
+                    )
+                }
+                if (business_hours.Wednesday != null) {
+                    businessHoursList.add(
+                        Monday(
+                            business_hours.Wednesday.close,
+                            business_hours.Wednesday.open,
+                            "Wednesday"
+                        )
+                    )
+                }
+                if (business_hours.Thursday != null) {
+                    businessHoursList.add(
+                        Monday(
+                            business_hours.Thursday.close,
+                            business_hours.Thursday.open,
+                            "Thursday"
+                        )
+                    )
+                }
+                if (business_hours.Friday != null) {
+                    businessHoursList.add(
+                        Monday(
+                            business_hours.Friday.close,
+                            business_hours.Friday.open,
+                            "Friday"
+                        )
+                    )
+                }
+                if (business_hours.Saturday != null) {
+                    businessHoursList.add(
+                        Monday(
+                            business_hours.Saturday.close,
+                            business_hours.Saturday.open,
+                            "Saturday"
+                        )
+                    )
+                }
+                if (business_hours.Sunday != null) {
+                    businessHoursList.add(
+                        Monday(
+                            business_hours.Sunday.close,
+                            business_hours.Sunday.open,
+                            "Sunday"
+                        )
+                    )
+                }
+                setAdapter()
+            }
+        }
+
+    }
+
+    fun setAdapter() {
+        binding.lBusinessHour.visibility = View.VISIBLE
+        businessHoursAdapter = BusinessHourAdapter(navController)
+        businessHoursAdapter!!.addItems(businessHoursList)
+        binding.rvBusinessHour.adapter = businessHoursAdapter
+
+    }
 
 
-
-//    fun setExpandListData() {
-//        val myFavCricketPlayers: MutableList<String> = ArrayList()
-//        myFavCricketPlayers.add("MS.Dhoni")
-//        myFavCricketPlayers.add("Sehwag")
-//        myFavCricketPlayers.add("Shane Watson")
-//        myFavCricketPlayers.add("Ricky Ponting")
-//        myFavCricketPlayers.add("Shahid Afridi")
-//        val myFavFootballPlayers: MutableList<String> = ArrayList()
-//        myFavFootballPlayers.add("Cristiano Ronaldo")
-//        myFavFootballPlayers.add("Lionel Messi")
-//        myFavFootballPlayers.add("Gareth Bale")
-//        myFavFootballPlayers.add("Neymar JR")
-//        myFavFootballPlayers.add("David de Gea")
-//        val myFavTennisPlayers: MutableList<String> = ArrayList()
-//        myFavTennisPlayers.add("Roger Federer")
-//        myFavTennisPlayers.add("Rafael Nadal")
-//        myFavTennisPlayers.add("Andy Murray")
-//        myFavTennisPlayers.add("Novak Jokovic")
-//        myFavTennisPlayers.add("Sania Mirza")
-//        expandableListDetail["CRICKET PLAYERS"] = myFavCricketPlayers
-//        expandableListDetail["FOOTBALL PLAYERS"] = myFavFootballPlayers
-//        expandableListDetail["TENNIS PLAYERS"] = myFavTennisPlayers
-//    }
-//
-//    fun initExpandList() {
-//        val listData = expandableListDetail
-//        titleList = ArrayList(listData.keys)
-//        adapter =
-//            CustomExpandableList(requireContext(), navController,)
-//        binding.expendableList.setAdapter(adapter)
-//        binding.expendableList.setOnGroupExpandListener { groupPosition ->
-//            Toast.makeText(
-//                context,
-//                (titleList as ArrayList<String>)[groupPosition] + " List Expanded.",
-//                Toast.LENGTH_SHORT
-//            ).show()
-//        }
-//        binding.expendableList.setOnGroupCollapseListener { groupPosition ->
-//            Toast.makeText(
-//                context,
-//                (titleList as ArrayList<String>)[groupPosition] + " List Collapsed.",
-//                Toast.LENGTH_SHORT
-//            ).show()
-//        }
-//        binding.expendableList.setOnChildClickListener { _, _, groupPosition, childPosition, _ ->
-//            Toast.makeText(
-//                context,
-//                "Clicked: " + (titleList as ArrayList<String>)[groupPosition] + " -> " + listData[(
-//                        titleList as
-//                                ArrayList<String>
-//                        )
-//                        [groupPosition]]!!.get(
-//                    childPosition
-//                ),
-//                Toast.LENGTH_SHORT
-//            ).show()
-//            false
-//        }
-//    }
 }

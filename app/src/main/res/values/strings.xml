@@ -15,4 +15,5 @@
     <string name="search">Search</string>
     <string name="no_internet">Internet Not Connected!</string>
     <string name="first">first</string>
+    <string name="business_hours">Business Hours</string>
 </resources>

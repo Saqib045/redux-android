@@ -161,13 +161,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
                 if (hasFocus)
                     etWhat.setHint("")
                 else
-                    etWhat.setHint("Your hint")
+                    etWhat.setHint("")
             })
             etWhere.setOnFocusChangeListener(OnFocusChangeListener { v, hasFocus ->
                 if (hasFocus)
                     etWhere.setHint("")
                 else
-                    etWhere.setHint("Your hint")
+                    etWhere.setHint("")
             })
         }
     }

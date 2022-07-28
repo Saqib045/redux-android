@@ -103,12 +103,14 @@ class BlogFragment : BaseFragmentWithoutVM<FragmentBlogBinding>() {
     private fun setWebView(videoUrl: String) {
         var content = args.blogDetail.post_content.toString().replace(videoUrl, "")
         content = Utils.removeHtmlTags(content)
-        webView.apply {
-            webViewClient = WebViewClient()
-            loadData(content, "text/html; charset=utf-8", "UTF-8")
-            settings.loadsImagesAutomatically = false
-            settings.javaScriptEnabled = true
-        }
+        content=content.replace("/<img[^>]*>/g","")
+        binding.tvContent.setText(Html.fromHtml(content))
+//        webView.apply {
+//            webViewClient = WebViewClient()
+//            loadData(content, "text/html; charset=utf-8", "UTF-8")
+//            settings.loadsImagesAutomatically = false
+//            settings.javaScriptEnabled = true
+//        }
     }
 
 }
