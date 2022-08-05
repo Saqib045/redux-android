@@ -21,6 +21,7 @@ import com.devsaar.redux_android.databinding.FragmentBlogBinding
 import com.devsaar.redux_android.databinding.FragmentBlogsBinding
 import com.devsaar.redux_android.databinding.FragmentCountiesBinding
 import com.devsaar.redux_android.databinding.FragmentHomeBinding
+import com.devsaar.redux_android.enumclasses.Constants
 import com.devsaar.redux_android.utils.Utils
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
@@ -29,7 +30,7 @@ import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.Abs
 
 class CountiesFragment : BaseFragmentWithoutVM<FragmentCountiesBinding>() {
     private lateinit var navController: NavController
-    val args: BlogFragmentArgs by navArgs()
+    val args: CountiesFragmentArgs by navArgs()
     private lateinit var webView: WebView
 
 
@@ -47,6 +48,9 @@ class CountiesFragment : BaseFragmentWithoutVM<FragmentCountiesBinding>() {
 
     override fun init() {
         navController = findNavController()
+        if (args.weburl== Constants.ContactUsURL.value) {
+            binding.tvTitle.setText(resources.getString(R.string.contact_us))
+        }
         loadPage()
     }
 
@@ -71,7 +75,7 @@ class CountiesFragment : BaseFragmentWithoutVM<FragmentCountiesBinding>() {
             webView = binding.wb
             webView.apply {
                 webViewClient = WebViewClient()
-                loadUrl("https://discovercentraltexas.org/communities-app/")
+                loadUrl(args.weburl)
                 // this will enable the javascript settings
                 webView.settings.javaScriptEnabled = true
                 // if you want to enable zoom feature

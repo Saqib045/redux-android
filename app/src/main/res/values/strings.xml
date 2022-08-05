@@ -11,9 +11,11 @@
     <string name="date">AUGUST 13, 2021</string>
     <string name="outdoors">Outdoors</string>
     <string name="lorem_long">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s</string>
-    <string name="about_event">About Event</string>
+    <string name="about_event">About:</string>
     <string name="search">Search</string>
     <string name="no_internet">Internet Not Connected!</string>
     <string name="first">first</string>
     <string name="business_hours">Business Hours</string>
+    <string name="contact_us">Contact Us</string>
+
 </resources>

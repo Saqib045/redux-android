@@ -65,6 +65,9 @@
         <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/iv_events.xml" value="0.25" />
         <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/layout/iv_shopping.xml" value="0.25" />
         <entry key="..\:/Devsaar/androidprojects/reduxandroid/app/src/main/res/menu/home_bottom_nav_menu.xml" value="0.20416666666666666" />
+        <entry key="..\:/Devsaar/redux-android/app/src/main/res/layout/fragment_blog.xml" value="0.20416666666666666" />
+        <entry key="..\:/Devsaar/redux-android/app/src/main/res/layout/fragment_event.xml" value="0.20416666666666666" />
+        <entry key="..\:/Devsaar/redux-android/app/src/main/res/layout/fragment_home.xml" value="0.20416666666666666" />
       </map>
     </option>
   </component>

@@ -31,15 +31,20 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/imagecomingsoon" />
+
             <com.smarteist.autoimageslider.SliderView
                 android:id="@+id/is_slider"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                app:sliderAnimationDuration="600"
                 android:visibility="gone"
-                app:sliderAutoCycleDirection="left"
-                app:sliderAutoCycleEnabled="false"
-                app:sliderIndicatorAnimationDuration="600"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:sliderAnimationDuration="700"
+                app:sliderAutoCycleDirection="right"
+                app:sliderAutoCycleEnabled="true"
+                app:sliderIndicatorAnimationDuration="700"
                 app:sliderIndicatorGravity="center_horizontal|bottom"
                 app:sliderIndicatorMargin="15dp"
                 app:sliderIndicatorOrientation="horizontal"
@@ -47,14 +52,9 @@
                 app:sliderIndicatorRadius="2dp"
                 app:sliderIndicatorSelectedColor="@color/purple_500"
                 app:sliderIndicatorUnselectedColor="#FFF"
-                app:sliderScrollTimeInSec="1"
-                app:sliderStartAutoCycle="false"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/imagecomingsoon"
-                />
+                app:sliderScrollTimeInSec="2"
+                app:sliderStartAutoCycle="true"
+                app:srcCompat="@drawable/imagecomingsoon" />
 
             <ImageView
                 android:id="@+id/iv_back"
@@ -314,13 +314,15 @@
                 android:id="@+id/c_categories"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:visibility="gone"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:layout_marginTop="@dimen/margin_normal"
+                android:visibility="gone">
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins_medium"
-                    android:text="@string/about_event"
+                    android:text="Event Categories:"
                     android:textColor="#120D26"
                     android:textSize="@dimen/text_size_bigger" />
 
@@ -334,12 +336,15 @@
                     android:textSize="@dimen/text_size_normal"
                     tools:text="@string/lorem_long" />
             </LinearLayout>
+
             <LinearLayout
                 android:id="@+id/l_business_hour"
                 android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/margin_normal"
                 android:layout_height="wrap_content"
-                android:visibility="gone"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:visibility="gone">
+
                 <TextView
                     android:id="@+id/tv_business_hour"
                     android:layout_width="match_parent"
@@ -348,15 +353,23 @@
                     android:text="@string/business_hours"
                     android:textColor="#120D26"
                     android:textSize="@dimen/text_size_bigger" />
+
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rv_business_hour"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_marginBottom="@dimen/margin_small"
+                    android:orientation="vertical"
                     android:scrollbars="none"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                    android:orientation="vertical"
                     tools:listitem="@layout/iv_business_hour" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_1sdp"
+                    android:layout_marginVertical="@dimen/margin_small"
+                    android:background="@color/darkgray" />
+
             </LinearLayout>
 
             <TextView
@@ -365,6 +378,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppins_medium"
                 android:text="@string/about_event"
+                android:layout_marginTop="@dimen/margin_normal"
                 android:textColor="#120D26"
                 android:textSize="@dimen/text_size_bigger" />
 

@@ -14,12 +14,16 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.devsaar.redux_android.R
 import com.devsaar.redux_android.adapters.BusinessHourAdapter
+import com.devsaar.redux_android.adapters.ImageSliderAdapter
 import com.devsaar.redux_android.base.BaseFragmentWithoutVM
 import com.devsaar.redux_android.databinding.FragmentEventBinding
 import com.devsaar.redux_android.models.getsubcategoriesresponse.Monday
 import com.devsaar.redux_android.utils.Utils
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener
+import com.smarteist.autoimageslider.IndicatorView.animation.type.IndicatorAnimationType
+import com.smarteist.autoimageslider.SliderAnimations
+import com.smarteist.autoimageslider.SliderView
 
 
 class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
@@ -32,6 +36,11 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
     var phone = ""
     private var businessHoursList = mutableListOf<Monday>()
     var businessHoursAdapter: BusinessHourAdapter? = null
+    private lateinit var sliderView: SliderView
+    private val imageList = ArrayList<String>()
+    private val imageSliderAdapter by lazy {
+        ImageSliderAdapter(imageList)
+    }
 
     override fun getViewBinding(
         inflater: LayoutInflater,
@@ -47,6 +56,7 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
 
     override fun init() {
         navController = findNavController()
+        setSlider()
         setData()
         setBusinessHours()
     }
@@ -68,12 +78,19 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
                 }
             }
             cWeb.setOnClickListener {
-                val openURL = Intent(Intent.ACTION_VIEW)
-                openURL.data = Uri.parse(webUrl)
-                startActivity(openURL)
+                var url = webUrl.contains("https://")
+                if (url == false) {
+                    val openURL = Intent(Intent.ACTION_VIEW)
+                    openURL.data = Uri.parse("https://" + webUrl)
+                    startActivity(openURL)
+                } else {
+                    val openURL = Intent(Intent.ACTION_VIEW)
+                    openURL.data = Uri.parse(webUrl)
+                    startActivity(openURL)
+                }
             }
             cPhone.setOnClickListener {
-                Utils.makeACall(requireContext(),phone)
+                Utils.makeACall(requireContext(), phone)
             }
         }
     }
@@ -82,10 +99,6 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
         binding.apply {
             tvTitle.setText(args.serachData.post_title)
             setYoutubeVideo()
-            if (args.serachData.post_content!!.isNotEmpty()) {
-                //remove all html tags
-                tvAboutValue.setText(Html.fromHtml(args.serachData.post_content).toString())
-            }
             setEventDetail()
 //            2022-07-28 18:30:00
             Utils.changeDateFormat("")
@@ -106,14 +119,25 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
 
     fun setYoutubeVideo() {
         if (isNetworkConnected()) {
-            val videoUrl = Utils.youtubeLinkFromString(args.serachData.post_content!!)
+            val video=Utils.youtubeLinkFromString(args.serachData.post_content!!)
+            val videoUrl =Utils.splitString(video,",",true,2)
+            Log.d("videoUrl",videoUrl[0])
+            var content=args.serachData.post_content.toString()
+            for (i in 0..videoUrl.size-1) {
+                content=content.replace(videoUrl[i],"")
+            }
+            if (content.isNotEmpty()) {
+                //remove all html tags
+                Log.d("content",content)
+                binding.tvAboutValue.setText(Html.fromHtml(content).toString())
+            }
             if (videoUrl.isNotEmpty()) {
                 binding.vd.visibility = View.VISIBLE
                 lifecycle.addObserver(binding.vd)
                 binding.vd.addYouTubePlayerListener(object : AbstractYouTubePlayerListener() {
                     override fun onReady(youTubePlayer: YouTubePlayer) {
                         try {
-                            val videoId = Utils.getYoutubeVideoId(videoUrl)
+                            val videoId = Utils.getYoutubeVideoId(videoUrl[0])
                             youTubePlayer.loadVideo(videoId!!, 5f)
                         } catch (e: Exception) {
                             Log.d("videoexception", e.toString())
@@ -152,14 +176,14 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
             }
             if (args.serachData.website != null) {
                 if (args.serachData.website!!.trim { it <= ' ' }.isNotEmpty()) {
-                    webUrl=args.serachData.website!!
+                    webUrl = args.serachData.website!!
                     cWeb.visibility = View.VISIBLE
                     tvWeb.setText(args.serachData.website)
                 }
             }
             if (args.serachData.phone != null) {
                 if (args.serachData.phone!!.trim { it <= ' ' }.isNotEmpty()) {
-                    phone=args.serachData.phone!!
+                    phone = args.serachData.phone!!
                     cPhone.visibility = View.VISIBLE
                     tvPhone.setText(args.serachData.phone)
                 }
@@ -173,12 +197,13 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
                     cDate.visibility = View.VISIBLE
                     endDateUTC = i.meta_value!!
                 }
-                if (i.meta_key == "_thumbnail_id"&& i.thumbnail_image != null) {
+                if (i.meta_key == "_thumbnail_id" && i.thumbnail_image != null) {
                     Utils.setImageViewWithCoil(i.thumbnail_image, ivEvent)
                 }
             }
         }
     }
+
     fun setBusinessHours() {
         args.serachData.apply {
             if (business_hours != null) {
@@ -259,5 +284,22 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
 
     }
 
+    fun setSlider() {
+        for (i in args.serachData.post_metadata!!) {
+            if (i.meta_key == "gallery_image_ids" && i.images != null) {
+                for (j in 0..i.images.size - 1) {
+                    imageList.add(i.images[j].guid!!)
+                }
+                Utils.setVisibility(binding.isSlider, binding.ivEvent)
+            }
+        }
+        sliderView = binding.isSlider
+        sliderView.apply {
+            setSliderAdapter(imageSliderAdapter)
+            setIndicatorAnimation(IndicatorAnimationType.WORM)
+            setSliderTransformAnimation(SliderAnimations.DEPTHTRANSFORMATION)
+            startAutoCycle()
+        }
+    }
 
 }

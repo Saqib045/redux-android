@@ -6,6 +6,7 @@ import androidx.navigation.NavController
 import com.devsaar.redux_android.R
 import com.devsaar.redux_android.base.BaseRecyclerViewAdapter
 import com.devsaar.redux_android.databinding.IvCategoryBinding
+import com.devsaar.redux_android.enumclasses.Constants
 import com.devsaar.redux_android.fragments.HomeFragmentDirections
 import com.devsaar.redux_android.models.getlistingcategoriesresponse.GetListingCategoriesData
 import com.devsaar.redux_android.utils.Utils
@@ -37,7 +38,7 @@ class CategoriesAdapter(val navController: NavController, val context: Context) 
             cv.setOnClickListener {
                 if (items[position].name == "Counties") {
                     val action =
-                        HomeFragmentDirections.actionHomeFragmentToCountiesFragment()
+                        HomeFragmentDirections.actionHomeFragmentToCountiesFragment(Constants.CountiesURL.value)
                     navController.navigate(action)
                 } else {
                     val action =

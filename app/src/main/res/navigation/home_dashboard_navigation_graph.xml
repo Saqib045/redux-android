@@ -112,5 +112,9 @@
         android:id="@+id/countiesFragment"
         tools:layout="@layout/fragment_counties"
         android:name="com.devsaar.redux_android.fragments.CountiesFragment"
-        android:label="CountiesFragment" />
+        android:label="CountiesFragment" >
+        <argument
+            android:name="weburl"
+            app:argType="string" />
+    </fragment>
 </navigation>

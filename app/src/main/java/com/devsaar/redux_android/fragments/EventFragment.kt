@@ -65,9 +65,16 @@ class EventFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
                 )
             }
             cWeb.setOnClickListener {
-                val openURL = Intent(Intent.ACTION_VIEW)
-                openURL.data = Uri.parse(webUrl)
-                startActivity(openURL)
+                var url = webUrl.contains("https://")
+                if (url == false) {
+                    val openURL = Intent(Intent.ACTION_VIEW)
+                    openURL.data = Uri.parse("https://"+webUrl)
+                    startActivity(openURL)
+                } else {
+                    val openURL = Intent(Intent.ACTION_VIEW)
+                    openURL.data = Uri.parse(webUrl)
+                    startActivity(openURL)
+                }
             }
         }
     }
@@ -76,10 +83,6 @@ class EventFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
         binding.apply {
             tvTitle.setText(args.eventDetail.post_title)
             setYoutubeVideo()
-            if (args.eventDetail.post_content!!.isNotEmpty()) {
-                //remove all html tags
-                tvAboutValue.setText(Html.fromHtml(args.eventDetail.post_content).toString())
-            }
             setEventDetail()
 //            2022-07-28 18:30:00
             Utils.changeDateFormat("")
@@ -102,6 +105,11 @@ class EventFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
     fun setYoutubeVideo() {
         if (isNetworkConnected()) {
             val videoUrl = Utils.youtubeLinkFromString(args.eventDetail.post_content!!)
+            val content=args.eventDetail.post_content.toString().replace(videoUrl,"")
+            if (args.eventDetail.post_content!!.isNotEmpty()) {
+                //remove all html tags
+                binding.tvAboutValue.setText(Html.fromHtml(content).toString())
+            }
             if (videoUrl.isNotEmpty()) {
                 binding.vd.visibility = View.VISIBLE
                 lifecycle.addObserver(binding.vd)

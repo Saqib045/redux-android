@@ -13,6 +13,7 @@ import com.devsaar.redux_android.R
 import com.devsaar.redux_android.adapters.CategoriesAdapter
 import com.devsaar.redux_android.base.BaseFragment
 import com.devsaar.redux_android.databinding.FragmentHomeBinding
+import com.devsaar.redux_android.enumclasses.Constants
 import com.devsaar.redux_android.enumclasses.ResponseStatus
 import com.devsaar.redux_android.models.getlistingcategoriesresponse.GetListingCategoriesData
 import com.devsaar.redux_android.network.RetrofitClient
@@ -55,11 +56,12 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
 
     override fun setListener() {
         binding.apply {
-//            lLayout.setOnClickListener {
-//                val action =
-//                    HomeFragmentDirections.actionHomeFragmentToShoppingFragment()
-//                navController.navigate(action)
-//            }
+            lContactUs.setOnClickListener {
+                val action = HomeFragmentDirections.actionHomeFragmentToCountiesFragment(
+                    Constants.ContactUsURL.value
+                )
+                navController.navigate(action)
+            }
             btnSearch.setOnClickListener {
                 validateSearchData()
             }
