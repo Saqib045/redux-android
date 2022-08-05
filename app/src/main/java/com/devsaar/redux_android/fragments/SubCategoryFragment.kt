@@ -12,12 +12,16 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.devsaar.redux_android.R
 import com.devsaar.redux_android.adapters.BusinessHourAdapter
+import com.devsaar.redux_android.adapters.ImageSliderAdapter
 import com.devsaar.redux_android.base.BaseFragmentWithoutVM
 import com.devsaar.redux_android.databinding.FragmentEventBinding
 import com.devsaar.redux_android.models.getsubcategoriesresponse.Monday
 import com.devsaar.redux_android.utils.Utils
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener
+import com.smarteist.autoimageslider.IndicatorView.animation.type.IndicatorAnimationType
+import com.smarteist.autoimageslider.SliderAnimations
+import com.smarteist.autoimageslider.SliderView
 
 
 class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
@@ -26,6 +30,11 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
     var location = ""
     var webUrl = ""
     var phone = ""
+    private lateinit var sliderView: SliderView
+    private val imageList = ArrayList<String>()
+    private val imageSliderAdapter by lazy {
+        ImageSliderAdapter(imageList)
+    }
     private var businessHoursList = mutableListOf<Monday>()
     var businessHoursAdapter: BusinessHourAdapter? = null
 
@@ -44,6 +53,7 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
 
     override fun init() {
         navController = findNavController()
+        setSlider()
         setData()
         setBusinessHours()
     }
@@ -70,7 +80,7 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
                 startActivity(openURL)
             }
             cPhone.setOnClickListener {
-                Utils.makeACall(requireContext(),phone)
+                Utils.makeACall(requireContext(), phone)
             }
         }
     }
@@ -83,7 +93,7 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
 
                 tvOpen.setTextColor(requireContext().resources.getColor(R.color.red))
             }
-            cDate.visibility=View.VISIBLE
+            cDate.visibility = View.VISIBLE
             tvDate.setText("${args.subCategoryData.ping_status} now")
             tvOpen.setText(args.subCategoryData.ping_status)
             if (args.subCategoryData.address != null) {
@@ -93,11 +103,7 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
                     tvLocation.setText(args.subCategoryData.address)
                 }
             }
-            for (i in args.subCategoryData.post_metadata!!) {
-                if (i.meta_key == "gallery_image_ids" && i.images != null) {
-                    Utils.setImageViewWithCoil(i.images[0].guid, ivEvent)
-                }
-            }
+
             if (args.subCategoryData.post_content != null) {
                 tvAbout.visibility = View.VISIBLE
                 tvAboutValue.visibility = View.VISIBLE
@@ -106,14 +112,14 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
             }
             if (args.subCategoryData.website != null) {
                 if (args.subCategoryData.website!!.trim { it <= ' ' }.isNotEmpty()) {
-                    webUrl=args.subCategoryData.website!!
+                    webUrl = args.subCategoryData.website!!
                     cWeb.visibility = View.VISIBLE
                     tvWeb.setText(args.subCategoryData.website)
                 }
             }
             if (args.subCategoryData.phone != null) {
                 if (args.subCategoryData.phone!!.trim { it <= ' ' }.isNotEmpty()) {
-                    phone=args.subCategoryData.phone!!
+                    phone = args.subCategoryData.phone!!
                     cPhone.visibility = View.VISIBLE
                     tvPhone.setText(args.subCategoryData.phone)
                 }
@@ -224,5 +230,23 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
         businessHoursAdapter!!.addItems(businessHoursList)
         binding.rvBusinessHour.adapter = businessHoursAdapter
 
+    }
+
+    fun setSlider() {
+        for (i in args.subCategoryData.post_metadata!!) {
+            if (i.meta_key == "gallery_image_ids" && i.images != null) {
+                for (j in 0..i.images.size - 1) {
+                    imageList.add(i.images[j].guid!!)
+                }
+                Utils.setVisibility(binding.isSlider, binding.ivEvent)
+            }
+        }
+        sliderView = binding.isSlider
+        sliderView.apply {
+            setSliderAdapter(imageSliderAdapter)
+            setIndicatorAnimation(IndicatorAnimationType.WORM)
+            setSliderTransformAnimation(SliderAnimations.DEPTHTRANSFORMATION)
+            startAutoCycle()
+        }
     }
 }
