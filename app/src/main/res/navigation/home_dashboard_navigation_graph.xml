@@ -19,6 +19,9 @@
         <action
             android:id="@+id/action_homeFragment_to_countiesFragment"
             app:destination="@id/countiesFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_searchFieldFragment"
+            app:destination="@id/searchFieldFragment" />
     </fragment>
     <fragment
         android:id="@+id/eventsFragment"
@@ -67,14 +70,10 @@
         >
         <argument
             android:name="whatValue"
-            app:argType="string"
-            app:nullable="true"
-            android:defaultValue='""' />
+            app:argType="integer" />
         <argument
             android:name="whereValue"
-            app:argType="string"
-            app:nullable="true"
-            android:defaultValue='""' />
+            app:argType="integer" />
         <action
             android:id="@+id/action_searchListFragment_to_searchFragment"
             app:destination="@id/searchFragment" />
@@ -115,6 +114,15 @@
         android:label="CountiesFragment" >
         <argument
             android:name="weburl"
+            app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/searchFieldFragment"
+        tools:layout="@layout/fragment_search_field"
+        android:name="com.devsaar.redux_android.fragments.SearchFieldFragment"
+        android:label="SearchFieldFragment" >
+        <argument
+            android:name="searchcategory"
             app:argType="string" />
     </fragment>
 </navigation>

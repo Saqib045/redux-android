@@ -17,9 +17,9 @@ class GetEvents : ViewModel() {
         getEventsLiveData.value=null
     }
 
-    fun getData(repository: Repository) {
+    fun getData(repository: Repository,per_page: Int,page: Int) {
         viewModelScope.launch(Dispatchers.IO) {
-            val response = repository.getEvents()
+            val response = repository.getEvents(per_page,page)
             if (response.body() != null && response.isSuccessful) {
                 getEventsLiveData.postValue(response.body())
             }

@@ -61,6 +61,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:layout_weight="1"
+                            android:clickable="true"
                             android:backgroundTint="@color/white">
 
                             <AutoCompleteTextView
@@ -69,6 +70,7 @@
                                 android:layout_height="match_parent"
                                 android:backgroundTint="@color/white"
                                 android:hint="What"
+                                android:focusable="false"
                                 android:inputType="text"
                                 android:textSize="@dimen/_9ssp" />
 
@@ -83,6 +85,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:layout_weight="1"
+                            android:clickable="true"
                             android:backgroundTint="@color/white"
                             android:paddingHorizontal="@dimen/padding_normal">
 
@@ -92,6 +95,7 @@
                                 android:layout_height="match_parent"
                                 android:backgroundTint="@color/white"
                                 android:hint="Where"
+                                android:focusable="false"
                                 android:inputType="text"
                                 android:textSize="@dimen/_9ssp" />
 

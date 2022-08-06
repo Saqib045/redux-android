@@ -84,18 +84,19 @@ class EventsFragment : BaseFragment<FragmentEventsBinding, GetEvents>() {
                 this
             )[GetEvents::class.java]
             viewModel.getData(
-                repository
+                repository,400,1
             )
 
             viewModel.getEventsData.observe(viewLifecycleOwner) {
-                setVisibility(binding.rvEvents, binding.pb)
                 eventsList.clear()
                 it?.apply {
                     when (status) {
                         ResponseStatus.Error.value -> {
                             showToast(message)
+                            setVisibility(binding.rvEvents, binding.pb)
                         }
                         ResponseStatus.Success.value -> {
+                            setVisibility(binding.rvEvents, binding.pb)
                             for (i in data) {
                                 eventsList.add(i)
                             }

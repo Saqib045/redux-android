@@ -3,17 +3,22 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/drawable-v24/card_shape.xml" value="0.1945" />
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/drawable-v24/sides_rounded.xml" value="0.1945" />
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/drawable-v24/top_bottom_rounded.xml" value="0.1945" />
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/drawable-v24/top_side_rounded.xml" value="0.1945" />
+        <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/drawable/home_card.xml" value="0.1945" />
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/drawable/home_top_vector.xml" value="0.1945" />
+        <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/drawable/ic_baseline_search_24.xml" value="0.167" />
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/activity_home_dashboard.xml" value="0.20416666666666666" />
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/activity_splash.xml" value="0.20416666666666666" />
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/fragment_blog.xml" value="0.20416666666666666" />
+        <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/fragment_blogs.xml" value="0.20416666666666666" />
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/fragment_counties.xml" value="0.20416666666666666" />
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/fragment_event.xml" value="0.20416666666666666" />
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/fragment_events.xml" value="0.20416666666666666" />
-        <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/fragment_home.xml" value="0.42398022249690975" />
+        <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/fragment_home.xml" value="0.25" />
+        <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/fragment_search_field.xml" value="0.22" />
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/fragment_shopping.xml" value="0.20416666666666666" />
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/iv_blogs.xml" value="0.20416666666666666" />
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/iv_business_hour.xml" value="0.22" />
@@ -22,6 +27,7 @@
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/iv_events.xml" value="0.25" />
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/iv_ex_list.xml" value="0.203125" />
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/iv_ex_list_child.xml" value="0.203125" />
+        <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/iv_filter_list.xml" value="0.33" />
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/iv_shopping.xml" value="0.20416666666666666" />
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/list_item.xml" value="0.203125" />
         <entry key="..\:/Devsaar/androidprojects/cloneprojects/redux-android/app/src/main/res/layout/slider_item.xml" value="0.20416666666666666" />

@@ -43,7 +43,7 @@ class SearchListFragment : BaseFragment<FragmentShoppingBinding,GetSearchList>()
     override fun init() {
         navController = findNavController()
         binding.apply {
-            binding.tvTitle.setText("Search")
+            binding.tvTitle.setText(getString(R.string.tv_search))
             rvBlogs.adapter = searchListAdapter
             searchListAdapter.addItems(blogsList)
         }
@@ -56,9 +56,6 @@ class SearchListFragment : BaseFragment<FragmentShoppingBinding,GetSearchList>()
             ivBack.setOnClickListener {
                 navController.navigateUp()
             }
-            lLayout.setOnClickListener {
-
-            }
         }
     }
 
@@ -69,24 +66,25 @@ class SearchListFragment : BaseFragment<FragmentShoppingBinding,GetSearchList>()
             val service = RetrofitClient.instance?.webServices
 
             val repository = Repository(service!!)
-
+//            repository,args.whatValue,args.whereValue
             viewModel = ViewModelProvider(
                 this
             )[GetSearchList::class.java]
             viewModel.getData(
-                repository,args.whatValue,args.whereValue
+                repository,109,89
             )
 
             viewModel.geGetSearchListData.observe(viewLifecycleOwner) {
-                setVisibility(binding.rvBlogs, binding.pb)
                 blogsList.clear()
                 it?.apply {
                     when (status) {
                         ResponseStatus.Error.value -> {
+                            setVisibility(binding.rvBlogs, binding.pb)
                             showToast(message)
                         }
                         ResponseStatus.Success.value -> {
-                            for (i in data.data!!) {
+                            setVisibility(binding.rvBlogs, binding.pb)
+                            for (i in data!!) {
                                 blogsList.add(i)
                             }
                             if (blogsList.isEmpty()) {

@@ -17,9 +17,9 @@ class GetPostList : ViewModel() {
         getPostsLiveData.value=null
     }
 
-    fun getData(repository: Repository) {
+    fun getData(repository: Repository,per_page: Int,page: Int) {
         viewModelScope.launch(Dispatchers.IO) {
-            val response = repository.getPostList()
+            val response = repository.getPostList(per_page,page)
             if (response.body() != null && response.isSuccessful) {
                 getPostsLiveData.postValue(response.body())
             }

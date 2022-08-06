@@ -35,7 +35,6 @@ class HomeDashboardActivity : BaseActivityWithoutVM<ActivityHomeDashboardBinding
             window.statusBarColor = this.resources.getColor(R.color.purple_500)
         }
         navController = navFragment.navController
-
         mViewBinding.navView.setupWithNavController(navController)
         navController.addOnDestinationChangedListener { controller, destination, arguments ->
 

@@ -82,14 +82,15 @@ class SubCategoriesFragment : BaseFragment<FragmentShoppingBinding,GetSubCategor
             )
 
             viewModel.getSubCategoriesData.observe(viewLifecycleOwner) {
-                setVisibility(binding.rvBlogs, binding.pb)
                 categoriesList.clear()
                 it?.apply {
                     when (status) {
                         ResponseStatus.Error.value -> {
+                            setVisibility(binding.rvBlogs, binding.pb)
                             showToast(message)
                         }
                         ResponseStatus.Success.value -> {
+                            setVisibility(binding.rvBlogs, binding.pb)
                             for (i in data.data!!) {
                                 if (i.post_title!="Bartlett Activities Center (Formerly Grammar School)") {
                                     categoriesList.add(i)

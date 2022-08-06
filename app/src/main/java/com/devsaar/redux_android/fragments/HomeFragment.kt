@@ -6,6 +6,8 @@ import android.view.View
 import android.view.View.OnFocusChangeListener
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
@@ -18,15 +20,21 @@ import com.devsaar.redux_android.enumclasses.ResponseStatus
 import com.devsaar.redux_android.models.getlistingcategoriesresponse.GetListingCategoriesData
 import com.devsaar.redux_android.network.RetrofitClient
 import com.devsaar.redux_android.repository.Repository
+import com.devsaar.redux_android.sharedviewmodels.FilterSharedViewmodel
 import com.devsaar.redux_android.viewmodels.GetListingCategories
 
 
 class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
     private lateinit var navController: NavController
     private var categoriesList = mutableListOf<GetListingCategoriesData>()
+    private lateinit var filterSharedViewModel: FilterSharedViewmodel
     private var setData = false
+    var what = ""
+    var where = ""
+    var whatId = 0
+    var whereId = 0
     private val categoriesAdapter by lazy {
-        CategoriesAdapter(navController,requireContext())
+        CategoriesAdapter(navController, requireContext())
     }
 
     override fun getViewBinding(
@@ -43,6 +51,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
 
     override fun init() {
         navController = findNavController()
+        filterSharedViewModel =
+            ViewModelProvider(requireActivity()).get(FilterSharedViewmodel::class.java)
         binding.apply {
             rvCategories.adapter = categoriesAdapter
             categoriesAdapter.addItems(categoriesList)
@@ -65,8 +75,15 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
             btnSearch.setOnClickListener {
                 validateSearchData()
             }
-            handleSearchEdittext()
-
+            etWhere.setOnClickListener {
+                val action = HomeFragmentDirections.actionHomeFragmentToSearchFieldFragment(Constants.Where.value)
+                navController.navigate(action)
+            }
+            etWhat.setOnClickListener {
+                val action = HomeFragmentDirections.actionHomeFragmentToSearchFieldFragment(Constants.What.value)
+                navController.navigate(action)
+            }
+//            handleSearchEdittext()
         }
     }
 
@@ -86,14 +103,15 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
             )
 
             viewModel.getListingCategoriesData.observe(viewLifecycleOwner) {
-                setVisibility(binding.rvCategories, binding.pb)
                 categoriesList.clear()
                 it?.apply {
                     when (status) {
                         ResponseStatus.Error.value -> {
+                            setVisibility(binding.rvCategories, binding.pb)
                             showToast(message)
                         }
                         ResponseStatus.Success.value -> {
+                            setVisibility(binding.rvCategories, binding.pb)
                             for (i in data) {
                                 if (i.name != "Belton") {
                                     categoriesList.add(i)
@@ -118,12 +136,11 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
 
     private fun validateSearchData() {
         binding.apply {
-
             if (isEmpty(etWhat) && isEmpty(etWhere)) {
                 showSnackBar("Please select WHAT or WHERE")
             } else {
                 val action = HomeFragmentDirections.actionHomeFragmentToSearchListFragment(
-                    getText(etWhat), getText(etWhere)
+                    whatId, whereId
                 )
                 navController.navigate(action)
             }
@@ -177,21 +194,50 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
     private fun setStaticData() {
         categoriesList.add(
             GetListingCategoriesData(
-            0,
-            null,
-            0,
-            null,
-            null,
-            "Counties",
-            0,
-            null,
-            null,
-            0,
-            0,
-            0,
-            0
+                0,
+                null,
+                0,
+                null,
+                null,
+                "Counties",
+                0,
+                null,
+                null,
+                0,
+                0,
+                0,
+                0
 
+            )
         )
-        )
+
+    }
+
+    private fun setDataInWhatWhere() {
+        filterSharedViewModel.what.observe(viewLifecycleOwner, Observer {
+            what = it
+        })
+        filterSharedViewModel.where.observe(viewLifecycleOwner, Observer {
+            where = it
+        })
+        filterSharedViewModel.whatId.observe(viewLifecycleOwner, Observer {
+            whatId = it
+        })
+        filterSharedViewModel.whereId.observe(viewLifecycleOwner, Observer {
+            whereId = it
+        })
+
+        binding.apply {
+            etWhat.setText(what)
+            etWhat.setHint("")
+            etWhere.setText(where)
+            etWhere.setHint("")
+        }
+
+    }
+
+    override fun onResume() {
+        setDataInWhatWhere()
+        super.onResume()
     }
 }

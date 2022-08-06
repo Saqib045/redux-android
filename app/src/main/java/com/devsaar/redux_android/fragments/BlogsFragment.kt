@@ -53,11 +53,7 @@ class BlogsFragment : BaseFragment<FragmentBlogsBinding,GetPostList>() {
 
 
     override fun setListener() {
-        binding.apply {
-            lLayout.setOnClickListener {
 
-            }
-        }
     }
     private fun callGetPostsApi() {
         setVisibility(binding.pb, binding.rvBlogs)
@@ -70,18 +66,19 @@ class BlogsFragment : BaseFragment<FragmentBlogsBinding,GetPostList>() {
                 this
             )[GetPostList::class.java]
             viewModel.getData(
-                repository
+                repository,400,1
             )
 
             viewModel.getPostsData.observe(viewLifecycleOwner) {
-                setVisibility(binding.rvBlogs, binding.pb)
                 postsList.clear()
                 it?.apply {
                     when (status) {
                         ResponseStatus.Error.value -> {
+                            setVisibility(binding.rvBlogs, binding.pb)
                             showToast(message)
                         }
                         ResponseStatus.Success.value -> {
+                            setVisibility(binding.rvBlogs, binding.pb)
                             for (i in data.data!!) {
                                 postsList.add(i)
                             }
