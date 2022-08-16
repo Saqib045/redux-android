@@ -99,12 +99,12 @@ class SearchFieldFragment : BaseFragmentWithoutVM<FragmentSearchFieldBinding>() 
                     if (s.length > -1) {
                         categoriesList.clear()
                         for (i in filterList) {
-                            if (i.name.contains(s.toString().lowercase())) {
+                            if (i.name.toLowerCase().contains(s.toString().lowercase())) {
                                 categoriesList.add(i)
                             }
-                            if (i.name.contains(s.toString().uppercase())) {
-                                    categoriesList.add(i)
-                            }
+//                            if (i.name.contains(s.toString().uppercase())) {
+//                                    categoriesList.add(i)
+//                            }
                         }
                         searchFieldAdapter.notifyDataSetChanged()
                         Log.d("fwwfwfw",filterList.toString())
