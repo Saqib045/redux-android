@@ -71,7 +71,7 @@ class SearchListFragment : BaseFragment<FragmentShoppingBinding,GetSearchList>()
                 this
             )[GetSearchList::class.java]
             viewModel.getData(
-                repository,109,89
+                repository,args.whatValue,args.whereValue,400,1
             )
 
             viewModel.geGetSearchListData.observe(viewLifecycleOwner) {

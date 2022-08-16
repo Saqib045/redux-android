@@ -139,7 +139,7 @@ object Utils {
     fun getLocationFromAddress(strAddress: String): Address? {
         val coder = Geocoder(context)
         val address = coder.getFromLocationName(strAddress, 5)
-        if (!address.isEmpty()) {
+        if (!address!!.isEmpty()) {
             return address[0]
         }
         return null
@@ -149,7 +149,7 @@ object Utils {
     fun getAddressfromLocation(latLng: LatLng): Address? {
         val coder = Geocoder(context)
         val address = coder.getFromLocation(latLng.latitude, latLng.longitude, 1)
-        if (!address.isEmpty()) {
+        if (!address!!.isEmpty()) {
             return address[0]
         }
         return null
@@ -787,20 +787,20 @@ object Utils {
 
         // on below line we are making a call to the http request on below lnie.
         httpClient!!.newCall(request).enqueue(object : Callback {
-            override fun onFailure(call: Call?, e: IOException?) {
+            override fun onFailure(call: Call, e: IOException) {
                 // we are adding a default image if we gets any
                 // error while loading image from url.
                 ivImage.setImageResource(R.drawable.ae)
             }
 
-            @Throws(IOException::class)
-            override fun onResponse(call: Call?, response: Response) {
+            override fun onResponse(call: Call, response: Response) {
                 // sharp is a library which will load stream which we generated
                 // from url in our target image view.
-                val stream: InputStream = response.body()!!.byteStream()
+                val stream: InputStream = response.body!!.byteStream()
                 Sharp.loadInputStream(stream).into(ivImage)
-                stream.close()
-            }
+                stream.close()            }
+
+
         })
     }
 

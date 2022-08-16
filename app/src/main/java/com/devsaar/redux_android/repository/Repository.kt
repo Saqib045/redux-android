@@ -17,10 +17,10 @@ class Repository(private val apiService: APIService) {
     suspend fun getListingCategories() =
         apiService.getListingCategories()
 
-    suspend fun getSearchList(what: Int,where: Int) =
-        apiService.getSearchList(what,where)
+    suspend fun getSearchList(what: String,where: String,per_page: Int,page: Int) =
+        apiService.getSearchList(what,where,per_page,page)
 
-    suspend fun getSubCategories(categoryId: Int) =
-        apiService.getSubCategories(categoryId)
+    suspend fun getSubCategories(categoryId: Int,per_page: Int,page: Int) =
+        apiService.getSubCategories(categoryId,per_page,page)
 
 }

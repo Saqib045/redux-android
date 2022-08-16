@@ -6,15 +6,15 @@ import androidx.lifecycle.ViewModel
 class FilterSharedViewmodel : ViewModel() {
     val what = MutableLiveData<String>()
     val where = MutableLiveData<String>()
-    val whatId = MutableLiveData<Int>()
-    val whereId = MutableLiveData<Int>()
+    val whatId = MutableLiveData<String>()
+    val whereId = MutableLiveData<String>()
 
-    fun setWhat(_what: String, _whatId: Int) {
+    fun setWhat(_what: String, _whatId: String="") {
         what.value = _what
         whatId.value = _whatId
     }
 
-    fun setWhere(_where: String, _whereId: Int) {
+    fun setWhere(_where: String, _whereId: String="") {
         where.value = _where
         whereId.value = _whereId
     }

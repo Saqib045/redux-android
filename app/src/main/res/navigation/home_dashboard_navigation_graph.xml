@@ -70,10 +70,10 @@
         >
         <argument
             android:name="whatValue"
-            app:argType="integer" />
+            app:argType="string" />
         <argument
             android:name="whereValue"
-            app:argType="integer" />
+            app:argType="string" />
         <action
             android:id="@+id/action_searchListFragment_to_searchFragment"
             app:destination="@id/searchFragment" />

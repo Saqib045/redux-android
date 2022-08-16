@@ -1,5 +1,7 @@
 package com.devsaar.redux_android.fragments
 
+import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -8,7 +10,6 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ExpandableListAdapter
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
@@ -19,6 +20,7 @@ import com.devsaar.redux_android.base.BaseFragmentWithoutVM
 import com.devsaar.redux_android.databinding.FragmentEventBinding
 import com.devsaar.redux_android.models.getsubcategoriesresponse.Monday
 import com.devsaar.redux_android.utils.Utils
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener
 import com.smarteist.autoimageslider.IndicatorView.animation.type.IndicatorAnimationType
@@ -90,7 +92,15 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
                 }
             }
             cPhone.setOnClickListener {
-                Utils.makeACall(requireContext(), phone)
+                MaterialAlertDialogBuilder(requireContext())
+                    .setMessage("Open with")
+                    .setNegativeButton("Phone") { dialog, which ->
+                        Utils.makeACall(requireContext(), phone)
+                    }
+                    .setPositiveButton("Skype") { dialog, which ->
+                        makeACallWithSkype(requireContext(), phone)
+                    }
+                    .show()
             }
         }
     }
@@ -102,33 +112,33 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
             setEventDetail()
 //            2022-07-28 18:30:00
             Utils.changeDateFormat("")
-            tvDate.setText(
-
-                "${Utils.changeDateFormat(startDateUTC)} to ${Utils.changeDateFormat(endDateUTC)}"
-            )
-            tvTime.setText(
-                "${Utils.changeDateFormatToTime(startDateUTC)} to ${
-                    Utils.changeDateFormatToTime(
-                        endDateUTC
-                    )
-                }"
-            )
+//            tvDate.setText(
+//
+//                "${Utils.changeDateFormat(startDateUTC)} to ${Utils.changeDateFormat(endDateUTC)}"
+//            )
+//            tvTime.setText(
+//                "${Utils.changeDateFormatToTime(startDateUTC)} to ${
+//                    Utils.changeDateFormatToTime(
+//                        endDateUTC
+//                    )
+//                }"
+//            )
         }
 
     }
 
     fun setYoutubeVideo() {
         if (isNetworkConnected()) {
-            val video=Utils.youtubeLinkFromString(args.serachData.post_content!!)
-            val videoUrl =Utils.splitString(video,",",true,2)
-            Log.d("videoUrl",videoUrl[0])
-            var content=args.serachData.post_content.toString()
-            for (i in 0..videoUrl.size-1) {
-                content=content.replace(videoUrl[i],"")
+            val video = Utils.youtubeLinkFromString(args.serachData.post_content!!)
+            val videoUrl = Utils.splitString(video, ",", true, 2)
+            Log.d("videoUrl", videoUrl[0])
+            var content = args.serachData.post_content.toString()
+            for (i in 0..videoUrl.size - 1) {
+                content = content.replace(videoUrl[i], "")
             }
             if (content.isNotEmpty()) {
                 //remove all html tags
-                Log.d("content",content)
+                Log.d("content", content)
                 binding.tvAboutValue.setText(Html.fromHtml(content).toString())
             }
             if (videoUrl.isNotEmpty()) {
@@ -155,12 +165,13 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
 
             tvAbout.visibility = View.GONE
             tvAboutValue.visibility = View.GONE
-            cDate.visibility = View.GONE
 
             tvTitle.setText(args.serachData.post_title)
             tvOpen.visibility = View.VISIBLE
-            tvOpen.setText(args.serachData.ping_status)
-
+            if (args.serachData.open_status == "Closed Now!") {
+                tvOpen.setTextColor(requireContext().resources.getColor(R.color.red))
+            }
+            tvOpen.setText(args.serachData.open_status)
 
             if (args.serachData.post_content != null) {
                 tvAbout.visibility = View.VISIBLE
@@ -188,15 +199,17 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
                     tvPhone.setText(args.serachData.phone)
                 }
             }
+            cDate.visibility = View.VISIBLE
+            tvDate.setText(args.serachData.open_status)
             for (i in args.serachData.post_metadata!!) {
-                if (i.meta_key == "_EventStartDateUTC") {
-                    cDate.visibility = View.VISIBLE
-                    startDateUTC = i.meta_value!!
-                }
-                if (i.meta_key == "_EventEndDateUTC") {
-                    cDate.visibility = View.VISIBLE
-                    endDateUTC = i.meta_value!!
-                }
+//                if (i.meta_key == "_EventStartDateUTC") {
+//                    cDate.visibility = View.VISIBLE
+//                    startDateUTC = i.meta_value!!
+//                }
+//                if (i.meta_key == "_EventEndDateUTC") {
+//                    cDate.visibility = View.VISIBLE
+//                    endDateUTC = i.meta_value!!
+//                }
                 if (i.meta_key == "_thumbnail_id" && i.thumbnail_image != null) {
                     Utils.setImageViewWithCoil(i.thumbnail_image, ivEvent)
                 }
@@ -301,5 +314,14 @@ class SearchFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
             startAutoCycle()
         }
     }
-
+    fun makeACallWithSkype(ct: Context, number: String) {
+        try {
+            val sky = Intent("android.intent.action.VIEW")
+            sky.data = Uri.parse("skype:$number")
+            Log.d("UTILS", "tel:$number")
+            ct.startActivity(sky)
+        } catch (e: ActivityNotFoundException) {
+            Log.e("SKYPE CALL", "Skype failed", e)
+        }
+    }
 }

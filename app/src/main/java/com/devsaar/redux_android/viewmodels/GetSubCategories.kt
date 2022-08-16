@@ -16,9 +16,9 @@ class GetSubCategories  : ViewModel() {
         getSubCategoriesLiveData.value=null
     }
 
-    fun getData(repository: Repository,categoryId: Int) {
+    fun getData(repository: Repository,categoryId: Int,per_page: Int,page: Int) {
         viewModelScope.launch(Dispatchers.IO) {
-            val response = repository.getSubCategories(categoryId)
+            val response = repository.getSubCategories(categoryId,per_page,page)
             if (response.body() != null && response.isSuccessful) {
                 getSubCategoriesLiveData.postValue(response.body())
             }

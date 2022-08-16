@@ -31,8 +31,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding, GetListingCategories>() {
     private var setData = false
     var what = ""
     var where = ""
-    var whatId = 0
-    var whereId = 0
+    var whatId = ""
+    var whereId = ""
     private val categoriesAdapter by lazy {
         CategoriesAdapter(navController, requireContext())
     }

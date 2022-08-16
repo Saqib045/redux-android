@@ -1,6 +1,8 @@
 package com.devsaar.redux_android.fragments
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -26,7 +28,9 @@ import kotlinx.coroutines.withContext
 class SearchFieldFragment : BaseFragmentWithoutVM<FragmentSearchFieldBinding>() {
     private lateinit var navController: NavController
     val args: SearchFieldFragmentArgs by navArgs()
+    var categoriesList = mutableListOf<What>()
     private var searchList = mutableListOf<What>()
+    private var filterList = mutableListOf<What>()
     private lateinit var filterSharedViewModel: FilterSharedViewmodel
     private val searchFieldAdapter by lazy {
         SearchFieldAdapter(navController)
@@ -63,40 +67,51 @@ class SearchFieldFragment : BaseFragmentWithoutVM<FragmentSearchFieldBinding>() 
             searchFieldAdapter.listener = { view, item, position ->
                 when (view.id) {
                     R.id.l_layout -> {
-                        Log.d("clickcategory", searchList[position].term_id.toString())
+                        Log.d("clickcategory", categoriesList[position].term_id.toString())
                         if (args.searchcategory == Constants.What.value) {
                             filterSharedViewModel.setWhat(
-                                searchList[position].name,
-                                searchList[position].term_id
+                                categoriesList[position].name,
+                                categoriesList[position].term_id.toString()
                             )
                         }
                         else {
                             filterSharedViewModel.setWhere(
-                                searchList[position].name,
-                                searchList[position].term_id
+                                categoriesList[position].name,
+                                categoriesList[position].term_id.toString()
                             )
                         }
                        navController.navigateUp()
                     }
                 }
             }
-//            etSearch.addTextChangedListener(object : TextWatcher {
-//                override fun afterTextChanged(s: Editable) {}
-//                override fun beforeTextChanged(
-//                    s: CharSequence, start: Int,
-//                    count: Int, after: Int
-//                ) {
-//                }
-//
-//                override fun onTextChanged(
-//                    s: CharSequence, start: Int,
-//                    before: Int, count: Int
-//                ) {
-//                    if (s.length != 0)
-////                        loadGetSearchTyrantAPIResponse(s.toString())
-//                }
-//            })
+            etSearch.addTextChangedListener(object : TextWatcher {
+                override fun afterTextChanged(s: Editable) {}
+                override fun beforeTextChanged(
+                    s: CharSequence, start: Int,
+                    count: Int, after: Int
+                ) {
+                }
 
+                override fun onTextChanged(
+                    s: CharSequence, start: Int,
+                    before: Int, count: Int
+                ) {
+                    if (s.length > -1) {
+                        categoriesList.clear()
+                        for (i in filterList) {
+                            if (i.name.contains(s.toString().lowercase())) {
+                                categoriesList.add(i)
+                            }
+                            if (i.name.contains(s.toString().uppercase())) {
+                                    categoriesList.add(i)
+                            }
+                        }
+                        searchFieldAdapter.notifyDataSetChanged()
+                        Log.d("fwwfwfw",filterList.toString())
+
+                    }
+                }
+            })
         }
     }
 
@@ -116,13 +131,16 @@ class SearchFieldFragment : BaseFragmentWithoutVM<FragmentSearchFieldBinding>() 
                                     binding.apply {
                                         if (args.searchcategory == Constants.What.value) {
                                             for (i in data.what) {
-                                                searchList.add(i)
+                                                categoriesList.add(i)
+                                                filterList.add(i)
                                             }
                                         } else {
                                             for (i in data.where) {
-                                                searchList.add(i)
+                                                categoriesList.add(i)
+                                                filterList.add(i)
                                             }
                                         }
+
                                         searchFieldAdapter?.notifyDataSetChanged()
                                     }
                                 }
@@ -161,7 +179,7 @@ class SearchFieldFragment : BaseFragmentWithoutVM<FragmentSearchFieldBinding>() 
     fun prepareRv() {
         binding.apply {
             rvList.adapter = searchFieldAdapter
-            searchFieldAdapter.addItems(searchList)
+            searchFieldAdapter.addItems(categoriesList)
         }
     }
 

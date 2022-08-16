@@ -78,7 +78,7 @@ class SubCategoriesFragment : BaseFragment<FragmentShoppingBinding,GetSubCategor
                 this
             )[GetSubCategories::class.java]
             viewModel.getData(
-                repository,args.categoryData.term_taxonomy_id
+                repository,args.categoryData.term_taxonomy_id,400,1
             )
 
             viewModel.getSubCategoriesData.observe(viewLifecycleOwner) {

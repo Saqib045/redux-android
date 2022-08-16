@@ -16,14 +16,18 @@ interface APIService {
     @FormUrlEncoded
     @POST("getSearchList")
     suspend fun getSearchList(
-        @Field("what") what: Int,
-        @Field("where") where: Int
+        @Field("what") what: String,
+        @Field("where") where: String,
+        @Field("per_page") per_page: Int,
+        @Field("page") page: Int
     ): Response<GetSearchListResponse>
 
     @FormUrlEncoded
     @POST("getSubCategories")
     suspend fun getSubCategories(
         @Field("cat_id") categoryId: Int,
+        @Field("per_page") per_page: Int,
+        @Field("page") page: Int
     ): Response<GetSubCategoriesResponse>
 
     @POST("getListingCategories")

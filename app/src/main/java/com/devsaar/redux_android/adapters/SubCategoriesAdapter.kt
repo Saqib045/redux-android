@@ -21,10 +21,13 @@ class SubCategoriesAdapter(val navController: NavController, val context: Contex
     ) {
         holder.binding.apply {
             tvTitle.setText(items[position].post_title)
-            if (items[position].ping_status == "closed") {
+            tvOpen.setText(items[position].open_status)
+            if (items[position].open_status == "Closed Now!") {
                 tvOpen.setTextColor(context.resources.getColor(R.color.red))
             }
-            tvOpen.setText(items[position].ping_status)
+            else {
+                tvOpen.setTextColor(context.resources.getColor(R.color.green))
+            }
             if (items[position].address != null) {
                 if (items[position].address!!.isNotEmpty()) {
                     tvLocation.visibility = View.VISIBLE
@@ -33,8 +36,11 @@ class SubCategoriesAdapter(val navController: NavController, val context: Contex
             }
 
             for (i in items[position].post_metadata!!) {
-                if (i.meta_key == "gallery_image_ids" && i.images!=null) {
+                if (i.meta_key == "gallery_image_ids" && i.images != null) {
                     Utils.setImageViewWithCoil(i.images[0].guid, iv)
+                }
+                else {
+                    Utils.setImageViewWithCoil(i.thumbnail_image, iv)
                 }
             }
             mainCv.setOnClickListener {

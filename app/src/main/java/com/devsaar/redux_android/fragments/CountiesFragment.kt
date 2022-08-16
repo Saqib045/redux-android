@@ -7,7 +7,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.ProgressBar
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
@@ -21,7 +20,6 @@ class CountiesFragment : BaseFragmentWithoutVM<FragmentCountiesBinding>() {
     private lateinit var navController: NavController
     val args: CountiesFragmentArgs by navArgs()
     private lateinit var webView: WebView
-
     override fun getViewBinding(
         inflater: LayoutInflater,
         container: ViewGroup?
@@ -36,7 +34,7 @@ class CountiesFragment : BaseFragmentWithoutVM<FragmentCountiesBinding>() {
 
     override fun init() {
         navController = findNavController()
-        if (args.weburl== Constants.ContactUsURL.value) {
+        if (args.weburl == Constants.ContactUsURL.value) {
             binding.tvTitle.setText(resources.getString(R.string.contact_us))
         }
         loadPage()
@@ -67,23 +65,25 @@ class CountiesFragment : BaseFragmentWithoutVM<FragmentCountiesBinding>() {
 
                     override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) {
                         super.onPageStarted(view, url, favicon)
-                        view.visibility =View.INVISIBLE
+                        view.visibility = View.INVISIBLE
                     }
 
                     override fun onPageFinished(view: WebView, url: String) {
                         super.onPageFinished(view, url)
-                        view.visibility =View.VISIBLE
+                        view.visibility = View.VISIBLE
                         binding.pb.visibility = View.GONE
                     }
-
                 }
-                loadUrl(args.weburl)
+                webView.loadUrl(args.weburl)
                 // this will enable the javascript settings
                 webView.settings.javaScriptEnabled = true
                 // if you want to enable zoom feature
                 webView.settings.setSupportZoom(true)
+                val settings = webView.settings
+                settings.domStorageEnabled = true
             }
         }
+
     }
 
 }

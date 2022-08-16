@@ -1,5 +1,7 @@
 package com.devsaar.redux_android.fragments
 
+import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -17,6 +19,7 @@ import com.devsaar.redux_android.base.BaseFragmentWithoutVM
 import com.devsaar.redux_android.databinding.FragmentEventBinding
 import com.devsaar.redux_android.models.getsubcategoriesresponse.Monday
 import com.devsaar.redux_android.utils.Utils
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener
 import com.smarteist.autoimageslider.IndicatorView.animation.type.IndicatorAnimationType
@@ -80,7 +83,15 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
                 startActivity(openURL)
             }
             cPhone.setOnClickListener {
-                Utils.makeACall(requireContext(), phone)
+                MaterialAlertDialogBuilder(requireContext())
+                    .setMessage("Open with")
+                    .setNegativeButton("Phone") { dialog, which ->
+                        Utils.makeACall(requireContext(), phone)
+                    }
+                    .setPositiveButton("Skype") { dialog, which ->
+                        makeACallWithSkype(requireContext(), phone)
+                    }
+                    .show()
             }
         }
     }
@@ -89,13 +100,13 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
         binding.apply {
             tvTitle.setText(args.subCategoryData.post_title)
             tvOpen.visibility = View.VISIBLE
-            if (args.subCategoryData.ping_status == "closed") {
-
+            cDate.visibility = View.VISIBLE
+            tvDate.setText(args.subCategoryData.open_status)
+            tvOpen.setText(args.subCategoryData.open_status)
+            if (args.subCategoryData.open_status == "Closed Now!") {
                 tvOpen.setTextColor(requireContext().resources.getColor(R.color.red))
             }
-            cDate.visibility = View.VISIBLE
-            tvDate.setText("${args.subCategoryData.ping_status} now")
-            tvOpen.setText(args.subCategoryData.ping_status)
+            tvOpen.setText(args.subCategoryData.open_status)
             if (args.subCategoryData.address != null) {
                 if (args.subCategoryData.address!!.isNotEmpty()) {
                     cLocation.visibility = View.VISIBLE
@@ -249,4 +260,16 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
             startAutoCycle()
         }
     }
+
+    fun makeACallWithSkype(ct: Context, number: String) {
+        try {
+            val sky = Intent("android.intent.action.VIEW")
+            sky.data = Uri.parse("skype:$number")
+            Log.d("UTILS", "tel:$number")
+            ct.startActivity(sky)
+        } catch (e: ActivityNotFoundException) {
+            Log.e("SKYPE CALL", "Skype failed", e)
+        }
+    }
+
 }

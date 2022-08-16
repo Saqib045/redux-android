@@ -18,9 +18,9 @@ class GetSearchList : ViewModel() {
         getSearchListLiveData.value = null
     }
 
-    fun getData(repository: Repository,what: Int,where: Int) {
+    fun getData(repository: Repository,what: String,where: String,per_page: Int,page: Int) {
         viewModelScope.launch(Dispatchers.IO) {
-            val response = repository.getSearchList(what,where)
+            val response = repository.getSearchList(what,where,per_page,page)
             if (response.body() != null && response.isSuccessful) {
                 getSearchListLiveData.postValue(response.body())
             }

@@ -44,7 +44,8 @@ data class SubCategoriesData(
     val term_order: Int,
     val term_taxonomy_id: Int,
     val to_ping: String?,
-    val website: String?
+    val website: String?,
+    val open_status:String?
 ) : Parcelable {
     constructor(parcel: Parcel) : this(
         parcel.readInt(),
@@ -86,6 +87,7 @@ data class SubCategoriesData(
         parcel.readInt(),
         parcel.readInt(),
         parcel.readInt(),
+        parcel.readString(),
         parcel.readString(),
         parcel.readString()
     ) {
@@ -133,6 +135,7 @@ data class SubCategoriesData(
         parcel.writeInt(term_taxonomy_id)
         parcel.writeString(to_ping)
         parcel.writeString(website)
+        parcel.writeString(open_status)
     }
 
     override fun describeContents(): Int {
