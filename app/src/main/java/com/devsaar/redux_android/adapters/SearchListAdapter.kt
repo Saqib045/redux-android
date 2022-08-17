@@ -34,10 +34,14 @@ class SearchListAdapter(val navController: NavController, val context: Context) 
                 }
             }
             for (i in items[position].post_metadata!!) {
-                if (i.meta_key == "gallery_image_ids" && i.images != null) {
-                    Utils.setImageViewWithCoil(i.images[0].guid, iv)
+//                if (i.meta_key == "gallery_image_ids" && i.images != null) {
+//                    Utils.setImageViewWithCoil(i.images[0].guid, iv)
+//                }
+                if (i.meta_key == "_thumbnail_id" && i.thumbnail_image != null) {
+                    Utils.setImageViewWithCoil(i.thumbnail_image, iv)
                 }
             }
+
 
             mainCv.setOnClickListener {
                 val action =

@@ -251,6 +251,9 @@ class SubCategoryFragment : BaseFragmentWithoutVM<FragmentEventBinding>() {
                 }
                 Utils.setVisibility(binding.isSlider, binding.ivEvent)
             }
+            if (i.meta_key == "_thumbnail_id" && i.thumbnail_image != null) {
+                Utils.setImageViewWithCoil(i.thumbnail_image, binding.ivEvent)
+            }
         }
         sliderView = binding.isSlider
         sliderView.apply {
